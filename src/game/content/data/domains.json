@@ -1,0 +1,488 @@
+[
+  {
+    "id": "domain:biology",
+    "name": "Biologia",
+    "description": "Wiedza o florze, ziołach i organizmach — wzmacnia witalność, regenerację i trucizny.",
+    "colorHex": "#3FA34D",
+    "iconKey": "domain_biology",
+    "visual": {
+      "shape": "book",
+      "primaryColor": 4170573,
+      "glyph": "Bio"
+    },
+    "statWeights": {
+      "strength": 0.3,
+      "intelligence": 0.4,
+      "agility": 0.3
+    },
+    "preferredClassTags": ["nature", "magic", "poison"],
+    "preferredWeaponTags": ["poison", "nature", "dagger"],
+    "preferredArmorTags": ["medium", "light"],
+    "preferredShieldTags": ["nature"],
+    "preferredFeatTags": ["botanical", "nature", "herb"],
+    "actionCategoryWeights": {
+      "interactable_harvest": 1.4,
+      "status_applied": 1.2
+    },
+    "preferredSourceTags": ["herb", "flora", "beast"],
+    "biomeTerrainWeights": {
+      "floor": 55,
+      "brush": 24,
+      "low_cover": 8,
+      "wall": 7,
+      "water": 4,
+      "hazard": 2
+    },
+    "unlockTiers": [
+      {
+        "minLevel": 1,
+        "title": "Zmysł Natury",
+        "description": "+6 maks. PŻ.",
+        "derivedBonuses": { "maxHp": 6 }
+      },
+      {
+        "minLevel": 3,
+        "title": "Zarodnikowy Wydech",
+        "description": "Odblokowuje Chmurę Zarodników.",
+        "abilityIds": ["ability:spore_cloud"]
+      },
+      {
+        "minLevel": 6,
+        "title": "Oko Zielarza",
+        "description": "Przyznaje feat Oko Zielarza.",
+        "featIds": ["feat:herbalist_eye"]
+      },
+      {
+        "minLevel": 10,
+        "title": "Głęboka Regeneracja",
+        "description": "+15 maks. PŻ i +1 Intelektu.",
+        "flatStatBonuses": { "intelligence": 1 },
+        "derivedBonuses": { "maxHp": 15 }
+      },
+      {
+        "minLevel": 15,
+        "title": "Symbioza Życia",
+        "description": "+25 maks. PŻ i +2 regeneracji Many.",
+        "derivedBonuses": { "maxHp": 25, "manaRegenPerTurn": 2 }
+      },
+      {
+        "minLevel": 20,
+        "title": "Arcymistrzostwo Biologii",
+        "description": "+40 maks. PŻ i +3 Siły/Zwinności/Intelektu.",
+        "flatStatBonuses": { "strength": 3, "agility": 3, "intelligence": 3 },
+        "derivedBonuses": { "maxHp": 40 }
+      }
+    ],
+    "titleTemplate": {
+      "domainGenitive": "Biologii",
+      "motifsGenitive": ["Mchu", "Ziół", "Zarodników", "Grzybni"],
+      "motifsLocative": ["Mchu", "Ziołach", "Korzeniach", "Pnączach"],
+      "secondarySuffixes": ["i Cierni", "i Ziół", "i Zarodników"]
+    }
+  },
+  {
+    "id": "domain:metallurgy",
+    "name": "Metalurgia",
+    "description": "Kowalstwo, rudy i hartowanie stali — podnosi pancerz, siłę i przebijanie osłon.",
+    "colorHex": "#8D99AE",
+    "iconKey": "domain_metallurgy",
+    "visual": {
+      "shape": "book",
+      "primaryColor": 9279918,
+      "glyph": "Met"
+    },
+    "statWeights": {
+      "strength": 0.55,
+      "reflex": 0.25,
+      "speed": 0.2
+    },
+    "preferredClassTags": ["heavy", "forged", "armor"],
+    "preferredWeaponTags": ["heavy", "forged", "melee"],
+    "preferredArmorTags": ["heavy", "medium"],
+    "preferredShieldTags": ["heavy", "forged"],
+    "preferredFeatTags": ["forged", "ore", "heavy"],
+    "actionCategoryWeights": {
+      "interactable_harvest": 1.3,
+      "vendor_trade": 1.3
+    },
+    "preferredSourceTags": ["ore", "forge", "golem"],
+    "biomeTerrainWeights": {
+      "floor": 58,
+      "wall": 12,
+      "low_cover": 14,
+      "hazard": 8,
+      "brush": 4,
+      "water": 4
+    },
+    "unlockTiers": [
+      {
+        "minLevel": 1,
+        "title": "Hartowana Skóra",
+        "description": "+2 Pancerza.",
+        "derivedBonuses": { "armorRating": 2 }
+      },
+      {
+        "minLevel": 3,
+        "title": "Ogień Kuźni",
+        "description": "Odblokowuje Roztopione Uderzenie.",
+        "abilityIds": ["ability:molten_strike"]
+      },
+      {
+        "minLevel": 6,
+        "title": "Poszukiwacz Rud",
+        "description": "Przyznaje feat Wzrok Poszukiwacza Rud.",
+        "featIds": ["feat:ore_prospector"]
+      },
+      {
+        "minLevel": 10,
+        "title": "Stalowa Tarcza",
+        "description": "+4 Pancerza i +1 Siły.",
+        "flatStatBonuses": { "strength": 1 },
+        "derivedBonuses": { "armorRating": 4 }
+      },
+      {
+        "minLevel": 15,
+        "title": "Żelazny Bastion",
+        "description": "+6 Pancerza i +2 Siły.",
+        "flatStatBonuses": { "strength": 2 },
+        "derivedBonuses": { "armorRating": 6 }
+      },
+      {
+        "minLevel": 20,
+        "title": "Arcymistrzostwo Kuźni",
+        "description": "+10 Pancerza i +4 Siły.",
+        "flatStatBonuses": { "strength": 4 },
+        "derivedBonuses": { "armorRating": 10 }
+      }
+    ],
+    "titleTemplate": {
+      "domainGenitive": "Metalurgii",
+      "motifsGenitive": ["Żelaza", "Rud", "Kuźni", "Stali"],
+      "motifsLocative": ["Żelazie", "Rudach", "Kowadle", "Piecu"],
+      "secondarySuffixes": ["i Stali", "i Kuźni", "i Żelaza"]
+    }
+  },
+  {
+    "id": "domain:forestry",
+    "name": "Leśnictwo",
+    "description": "Sztuka tropienia, łucznictwa i przetrwania — zwiększa szybkość, unik i kontrolę pola.",
+    "colorHex": "#2D6A4F",
+    "iconKey": "domain_forestry",
+    "visual": {
+      "shape": "book",
+      "primaryColor": 2976335,
+      "glyph": "Leś"
+    },
+    "statWeights": {
+      "speed": 0.45,
+      "agility": 0.4,
+      "reflex": 0.15
+    },
+    "preferredClassTags": ["mobility", "ranger", "crit"],
+    "preferredWeaponTags": ["bow", "ranged", "axe"],
+    "preferredArmorTags": ["light"],
+    "preferredShieldTags": ["light"],
+    "preferredFeatTags": ["mobility", "ranger", "tree"],
+    "actionCategoryWeights": {
+      "interactable_harvest": 1.4,
+      "combat_kill": 1.1
+    },
+    "preferredSourceTags": ["tree", "wood", "ranger"],
+    "biomeTerrainWeights": {
+      "floor": 50,
+      "brush": 26,
+      "low_cover": 10,
+      "wall": 8,
+      "water": 6,
+      "hazard": 0
+    },
+    "unlockTiers": [
+      {
+        "minLevel": 1,
+        "title": "Zwinny Krok",
+        "description": "+3% Uniku.",
+        "derivedBonuses": { "evasionChance": 0.03 }
+      },
+      {
+        "minLevel": 3,
+        "title": "Głos Puszczy",
+        "description": "Odblokowuje Pętające Korzenie.",
+        "abilityIds": ["ability:entangling_roots"]
+      },
+      {
+        "minLevel": 6,
+        "title": "Leśny Zwiad",
+        "description": "Przyznaje feat Krok Leśnika.",
+        "featIds": ["feat:woodsman_stride"]
+      },
+      {
+        "minLevel": 10,
+        "title": "Wiatr w Koronach",
+        "description": "+1 ruchu na 1 AP i +4% Uniku.",
+        "derivedBonuses": { "movementPoints": 1, "evasionChance": 0.04 }
+      },
+      {
+        "minLevel": 15,
+        "title": "Widmo Ostępów",
+        "description": "+2 Szybkości i +6% Uniku.",
+        "flatStatBonuses": { "speed": 2 },
+        "derivedBonuses": { "evasionChance": 0.06 }
+      },
+      {
+        "minLevel": 20,
+        "title": "Arcymistrzostwo Leśnictwa",
+        "description": "+2 ruchu na 1 AP, +3 Zwinności i +8% Uniku.",
+        "flatStatBonuses": { "agility": 3 },
+        "derivedBonuses": { "movementPoints": 2, "evasionChance": 0.08 }
+      }
+    ],
+    "titleTemplate": {
+      "domainGenitive": "Leśnictwa",
+      "motifsGenitive": ["Borów", "Kory", "Tropów", "Polan"],
+      "motifsLocative": ["Borach", "Knieji", "Ścieżkach", "Drzewach"],
+      "secondarySuffixes": ["i Korzeni", "i Łowów", "i Borów"]
+    }
+  },
+  {
+    "id": "domain:arcana",
+    "name": "Arkana",
+    "description": "Tajemna magia run i snów — rozwija intelekt, zasób Many i moc zaklęć.",
+    "colorHex": "#7B2CBF",
+    "iconKey": "domain_arcana",
+    "visual": {
+      "shape": "book",
+      "primaryColor": 8072383,
+      "glyph": "Ark"
+    },
+    "statWeights": {
+      "intelligence": 0.65,
+      "reflex": 0.2,
+      "speed": 0.15
+    },
+    "preferredClassTags": ["magic", "arcane", "spell"],
+    "preferredWeaponTags": ["staff", "arcane", "magic"],
+    "preferredArmorTags": ["robe", "medium"],
+    "preferredShieldTags": ["arcane"],
+    "preferredFeatTags": ["arcane", "spell", "mana"],
+    "actionCategoryWeights": {
+      "ability_cast": 1.5,
+      "interactable_harvest": 1.2
+    },
+    "preferredSourceTags": ["shrine", "arcane", "essence"],
+    "biomeTerrainWeights": {
+      "floor": 56,
+      "low_cover": 12,
+      "wall": 12,
+      "water": 12,
+      "brush": 4,
+      "hazard": 4
+    },
+    "unlockTiers": [
+      {
+        "minLevel": 1,
+        "title": "Iskra Eteru",
+        "description": "+10 maks. Many.",
+        "derivedBonuses": { "maxMana": 10 }
+      },
+      {
+        "minLevel": 3,
+        "title": "Splot Ochronny",
+        "description": "Odblokowuje Runiczną Barierę.",
+        "abilityIds": ["ability:runic_ward"]
+      },
+      {
+        "minLevel": 6,
+        "title": "Przekaźnik Mocy",
+        "description": "Przyznaje feat Przekaźnik Arkanów.",
+        "featIds": ["feat:arcane_conduit"]
+      },
+      {
+        "minLevel": 10,
+        "title": "Krystaliczny Umysł",
+        "description": "+4 Mocy Zaklęć i +1 regeneracji Many.",
+        "derivedBonuses": { "spellPower": 4, "manaRegenPerTurn": 1 }
+      },
+      {
+        "minLevel": 15,
+        "title": "Astralne Źródło",
+        "description": "+8 Mocy Zaklęć i +2 regeneracji Many.",
+        "derivedBonuses": { "spellPower": 8, "manaRegenPerTurn": 2 }
+      },
+      {
+        "minLevel": 20,
+        "title": "Arcymistrzostwo Arkanów",
+        "description": "+15 Mocy Zaklęć i +30 maks. Many.",
+        "derivedBonuses": { "spellPower": 15, "maxMana": 30 }
+      }
+    ],
+    "titleTemplate": {
+      "domainGenitive": "Arkanów",
+      "motifsGenitive": ["Run", "Gwiazd", "Eteru", "Kryształów"],
+      "motifsLocative": ["Runach", "Eterze", "Snach", "Gwiazdach"],
+      "secondarySuffixes": ["i Zaklęć", "i Eteru", "i Run"]
+    }
+  },
+  {
+    "id": "domain:warfare",
+    "name": "Sztuka Wojenna",
+    "description": "Taktyka bitewna i mistrzostwo 3 broni — zwiększa refleks, celność i trafienia krytyczne.",
+    "colorHex": "#C1121F",
+    "iconKey": "domain_warfare",
+    "visual": {
+      "shape": "book",
+      "primaryColor": 12653087,
+      "glyph": "Woj"
+    },
+    "statWeights": {
+      "reflex": 0.4,
+      "strength": 0.35,
+      "agility": 0.25
+    },
+    "preferredClassTags": ["martial", "melee", "tactics"],
+    "preferredWeaponTags": ["martial", "melee", "ranged"],
+    "preferredArmorTags": ["medium", "heavy", "light"],
+    "preferredShieldTags": ["martial", "heavy"],
+    "preferredFeatTags": ["weapon_master", "tactics", "martial"],
+    "actionCategoryWeights": {
+      "combat_kill": 1.4,
+      "boss_kill": 1.5,
+      "arena_cleared": 1.2
+    },
+    "preferredSourceTags": ["crate", "trophy", "boss"],
+    "biomeTerrainWeights": {
+      "floor": 58,
+      "low_cover": 16,
+      "wall": 12,
+      "brush": 6,
+      "hazard": 6,
+      "water": 2
+    },
+    "unlockTiers": [
+      {
+        "minLevel": 1,
+        "title": "Oko Wojownika",
+        "description": "+4% szansy krytyka.",
+        "derivedBonuses": { "critChance": 0.04 }
+      },
+      {
+        "minLevel": 3,
+        "title": "Rytm Walki",
+        "description": "Odblokowuje Skupienie Bitewne.",
+        "abilityIds": ["ability:battle_focus"]
+      },
+      {
+        "minLevel": 6,
+        "title": "Mistrzostwo 3 Broni",
+        "description": "Przyznaje feat Płynność Arsenału.",
+        "featIds": ["feat:weapon_mastery_flow"]
+      },
+      {
+        "minLevel": 10,
+        "title": "Żelazny Refleks",
+        "description": "+1 Refleksu i +6% krytyka.",
+        "flatStatBonuses": { "reflex": 1 },
+        "derivedBonuses": { "critChance": 0.06 }
+      },
+      {
+        "minLevel": 15,
+        "title": "Furia Weterana",
+        "description": "+2 Refleksu i +2 Siły.",
+        "flatStatBonuses": { "reflex": 2, "strength": 2 }
+      },
+      {
+        "minLevel": 20,
+        "title": "Arcymistrzostwo Wojny",
+        "description": "+3 Refleksu, +15% krytyka i +0.35 mnożnika krytyka.",
+        "flatStatBonuses": { "reflex": 3 },
+        "derivedBonuses": { "critChance": 0.15, "critMultiplier": 0.35 }
+      }
+    ],
+    "titleTemplate": {
+      "domainGenitive": "Sztuki Wojennej",
+      "motifsGenitive": ["Miecza", "Taktyki", "Bitew", "Szyków"],
+      "motifsLocative": ["Bitwach", "Orężu", "Taktyce", "Boju"],
+      "secondarySuffixes": ["i Oręża", "i Taktyki", "i Starcia"]
+    }
+  },
+  {
+    "id": "domain:alchemy",
+    "name": "Alchemia",
+    "description": "Eliksiry, transmutacja i handel osobliwościami — łączy żywotność, manę i efekty specjalne.",
+    "colorHex": "#D4A017",
+    "iconKey": "domain_alchemy",
+    "visual": {
+      "shape": "book",
+      "primaryColor": 13934615,
+      "glyph": "Alc"
+    },
+    "statWeights": {
+      "intelligence": 0.4,
+      "agility": 0.3,
+      "reflex": 0.3
+    },
+    "preferredClassTags": ["hybrid", "magic", "tactics"],
+    "preferredWeaponTags": ["arcane", "poison", "ranged"],
+    "preferredArmorTags": ["light", "robe"],
+    "preferredShieldTags": ["arcane"],
+    "preferredFeatTags": ["elixir", "transmute", "scroll"],
+    "actionCategoryWeights": {
+      "vendor_trade": 1.5,
+      "interactable_harvest": 1.3
+    },
+    "preferredSourceTags": ["vat", "vial", "relic"],
+    "biomeTerrainWeights": {
+      "floor": 56,
+      "low_cover": 12,
+      "brush": 12,
+      "hazard": 8,
+      "wall": 8,
+      "water": 4
+    },
+    "unlockTiers": [
+      {
+        "minLevel": 1,
+        "title": "Esencja Retorty",
+        "description": "+1 Intelektu i +5 maks. Many.",
+        "flatStatBonuses": { "intelligence": 1 },
+        "derivedBonuses": { "maxMana": 5 }
+      },
+      {
+        "minLevel": 3,
+        "title": "Wybuchowa Destylacja",
+        "description": "Odblokowuje Lotną Fiolkę.",
+        "abilityIds": ["ability:volatile_flask"]
+      },
+      {
+        "minLevel": 6,
+        "title": "Wzrok Transmutera",
+        "description": "Przyznaje feat Oko Transmutera.",
+        "featIds": ["feat:transmuter_eye"]
+      },
+      {
+        "minLevel": 10,
+        "title": "Eliksir Równowagi",
+        "description": "+10 PŻ, +10 Many i +3 Mocy Zaklęć.",
+        "derivedBonuses": { "maxHp": 10, "maxMana": 10, "spellPower": 3 }
+      },
+      {
+        "minLevel": 15,
+        "title": "Kamień Mędrców",
+        "description": "+20 PŻ, +20 Many i +5 Mocy Zaklęć.",
+        "derivedBonuses": { "maxHp": 20, "maxMana": 20, "spellPower": 5 }
+      },
+      {
+        "minLevel": 20,
+        "title": "Arcymistrzostwo Alchemii",
+        "description": "+30 PŻ, +30 Many i +2 Refleksu.",
+        "flatStatBonuses": { "reflex": 2 },
+        "derivedBonuses": { "maxHp": 30, "maxMana": 30 }
+      }
+    ],
+    "titleTemplate": {
+      "domainGenitive": "Alchemii",
+      "motifsGenitive": ["Eliksirów", "Złota", "Retort", "Mikstur"],
+      "motifsLocative": ["Retorcie", "Złocie", "Eliksirach", "Tyglu"],
+      "secondarySuffixes": ["i Transmutacji", "i Eliksirów", "i Złota"]
+    }
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "hero_preset:iron_bulwark",
+    "name": "Żelazny Bastion",
+    "classId": "class:vanguard",
+    "level": 3,
+    "domainLevels": {
+      "domain:warfare": 3,
+      "domain:metallurgy": 3
+    },
+    "weaponIds": ["weapon:iron_sword", "weapon:warhammer"],
+    "armorId": "armor:forged_plate",
+    "shieldId": "shield:iron_kite_shield",
+    "featIds": ["feat:armored_juggernaut", "feat:titan_grip"],
+    "abilityIds": ["ability:whirlwind", "ability:battle_focus", "ability:molten_strike"]
+  },
+  {
+    "id": "hero_preset:shadow_duelist",
+    "name": "Cienisty Szermierz",
+    "classId": "class:blade_dancer",
+    "level": 3,
+    "domainLevels": {
+      "domain:forestry": 3,
+      "domain:warfare": 2
+    },
+    "weaponIds": ["weapon:shadow_dagger", "weapon:yew_longbow", "weapon:iron_sword"],
+    "armorId": "armor:forest_leather",
+    "featIds": ["feat:weapon_mastery_flow", "feat:keen_reflexes"],
+    "abilityIds": ["ability:shadow_step", "ability:entangling_roots"]
+  },
+  {
+    "id": "hero_preset:forge_runemaster",
+    "name": "Mistrz Run Kuźni",
+    "classId": "class:runesmith",
+    "level": 4,
+    "domainLevels": {
+      "domain:metallurgy": 4,
+      "domain:arcana": 3
+    },
+    "weaponIds": ["weapon:spellblade", "weapon:warhammer"],
+    "armorId": "armor:briar_mail",
+    "shieldId": "shield:runic_aegis",
+    "featIds": ["feat:ore_prospector", "feat:arcane_conduit"],
+    "abilityIds": ["ability:runic_burst", "ability:molten_strike", "ability:runic_ward"]
+  },
+  {
+    "id": "hero_preset:astral_dreamweaver",
+    "name": "Astralny Tkacz Snu",
+    "classId": "class:dream_arcanist",
+    "level": 5,
+    "domainLevels": {
+      "domain:arcana": 5,
+      "domain:alchemy": 3
+    },
+    "weaponIds": ["weapon:runic_staff", "weapon:spellblade"],
+    "armorId": "armor:scholar_robe",
+    "featIds": ["feat:arcane_conduit", "feat:transmuter_eye"],
+    "abilityIds": ["ability:arcane_lance", "ability:runic_ward", "ability:volatile_flask"]
+  },
+  {
+    "id": "hero_preset:thorn_warden",
+    "name": "Strażnik Puszczy",
+    "classId": "class:vanguard",
+    "level": 5,
+    "domainLevels": {
+      "domain:biology": 4,
+      "domain:forestry": 3
+    },
+    "weaponIds": ["weapon:greataxe", "weapon:iron_sword"],
+    "armorId": "armor:briar_mail",
+    "shieldId": "shield:oak_buckler",
+    "featIds": ["feat:herbalist_eye", "feat:woodsman_stride", "feat:titan_grip"],
+    "abilityIds": ["ability:whirlwind", "ability:spore_cloud", "ability:blight_mend"]
+  }
+]

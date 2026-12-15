@@ -1,0 +1,422 @@
+[
+  {
+    "id": "enemy:thorn_stalker",
+    "name": "Cierniowy Łowca",
+    "description": "Zwinny drapieżnik lasu snów; skacze Krokami Cienia na flankę bohatera i rani ostrzami wywołującymi krwawienie.",
+    "textureKey": "enemy_thorn_stalker",
+    "weaponProfileId": "eweapon:thorn_daggers",
+    "weaponLabel": "Cierniowe Sztylety",
+    "visual": {
+      "shape": "square",
+      "primaryColor": 1467700,
+      "accentColor": 10741301,
+      "character": {
+        "bodyStyle": "agile",
+        "headgear": "hood",
+        "weaponArchetype": "twin_daggers",
+        "secondaryColor": 1332013,
+        "weaponColor": 14870768,
+        "eyeColor": 10741301
+      }
+    },
+    "baseStats": { "speed": 12, "reflex": 9, "strength": 6, "agility": 11, "intelligence": 4 },
+    "baseHp": 28,
+    "baseArmor": 2,
+    "baseEvasion": 0.12,
+    "attackCategory": "melee",
+    "damageType": "piercing",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 5,
+    "damageMax": 8,
+    "aiBehaviorId": "ai:ambush_flanker",
+    "abilityIds": ["ability:shadow_step"],
+    "xpReward": 22,
+    "scoreValue": 18,
+    "domainAffinities": ["domain:forestry", "domain:biology"],
+    "domainAffinity": { "domain:forestry": 5, "domain:biology": 4 },
+    "threatCost": 2,
+    "minDifficulty": 1,
+    "lootTable": [
+      { "itemId": "item:dream_timber", "minQty": 1, "maxQty": 1, "chance": 0.45 },
+      { "itemId": "item:moon_herb", "minQty": 1, "maxQty": 1, "chance": 0.35 }
+    ],
+    "essenceMin": 3,
+    "essenceMax": 6
+  },
+  {
+    "id": "enemy:spore_shambler",
+    "name": "Grzybowy Trup",
+    "description": "Wytrzymały stwór przesiąknięty zarodnikami; szarżuje wprost na bohatera i uwalnia trujące chmury.",
+    "textureKey": "enemy_spore_shambler",
+    "weaponProfileId": "eweapon:spore_club",
+    "weaponLabel": "Zarodnikowa Maczuga",
+    "visual": {
+      "shape": "square",
+      "primaryColor": 5078031,
+      "accentColor": 11032055,
+      "character": {
+        "bodyStyle": "hulking",
+        "headgear": "mushroom_cap",
+        "weaponArchetype": "spore_club",
+        "secondaryColor": 3560212,
+        "weaponColor": 8736014,
+        "eyeColor": 14285213
+      }
+    },
+    "baseStats": { "speed": 6, "reflex": 6, "strength": 10, "agility": 5, "intelligence": 6 },
+    "baseHp": 42,
+    "baseArmor": 4,
+    "baseEvasion": 0.03,
+    "attackCategory": "melee",
+    "damageType": "poison",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 6,
+    "damageMax": 10,
+    "aiBehaviorId": "ai:melee_charger",
+    "abilityIds": ["ability:spore_cloud"],
+    "xpReward": 26,
+    "scoreValue": 22,
+    "domainAffinities": ["domain:biology"],
+    "domainAffinity": { "domain:biology": 8 },
+    "threatCost": 2,
+    "minDifficulty": 1,
+    "lootTable": [
+      { "itemId": "item:spore_cap", "minQty": 1, "maxQty": 1, "chance": 0.45 },
+      { "itemId": "item:moon_herb", "minQty": 1, "maxQty": 2, "chance": 0.5 }
+    ],
+    "essenceMin": 4,
+    "essenceMax": 7
+  },
+  {
+    "id": "enemy:bog_herbalist",
+    "name": "Bagienny Zielarz",
+    "description": "Wspiera sojuszników Uzdrowieniem Zarodników oraz nakłada osłabiające klątwy.",
+    "textureKey": "enemy_bog_herbalist",
+    "weaponProfileId": "eweapon:herbal_staff",
+    "weaponLabel": "Kostur z Kadzielnicą",
+    "visual": {
+      "shape": "square",
+      "primaryColor": 1013358,
+      "accentColor": 4906624,
+      "character": {
+        "bodyStyle": "robed",
+        "headgear": "wide_hat",
+        "weaponArchetype": "herbal_staff",
+        "secondaryColor": 1138265,
+        "weaponColor": 9584654,
+        "eyeColor": 8843180
+      }
+    },
+    "baseStats": { "speed": 7, "reflex": 8, "strength": 4, "agility": 7, "intelligence": 10 },
+    "baseHp": 26,
+    "baseArmor": 2,
+    "baseEvasion": 0.07,
+    "attackCategory": "magic",
+    "damageType": "poison",
+    "attackRange": 4,
+    "requiresLos": true,
+    "baseAccuracy": 0.9,
+    "optimalRange": 3,
+    "rangeFalloffPerTile": 0.05,
+    "damageMin": 4,
+    "damageMax": 7,
+    "aiBehaviorId": "ai:support_healer",
+    "abilityIds": ["ability:blight_mend", "ability:spore_cloud"],
+    "xpReward": 25,
+    "scoreValue": 24,
+    "domainAffinities": ["domain:biology", "domain:alchemy"],
+    "domainAffinity": { "domain:biology": 6, "domain:alchemy": 4 },
+    "threatCost": 3,
+    "minDifficulty": 1,
+    "lootTable": [
+      { "itemId": "item:moon_herb", "minQty": 1, "maxQty": 1, "chance": 0.5 },
+      { "itemId": "item:alchemical_catalyst", "minQty": 1, "maxQty": 1, "chance": 0.25 }
+    ],
+    "essenceMin": 4,
+    "essenceMax": 8
+  },
+  {
+    "id": "enemy:rust_hound",
+    "name": "Rdzawy Ogar",
+    "description": "Szybki metalurgiczny konstrukt polujący watahami i rozbijający zbroje.",
+    "textureKey": "enemy_rust_hound",
+    "weaponProfileId": "eweapon:steel_fangs",
+    "weaponLabel": "Stalowe Kły i Szpony",
+    "visual": {
+      "shape": "square",
+      "primaryColor": 11817737,
+      "accentColor": 16347926,
+      "character": {
+        "bodyStyle": "quadruped",
+        "headgear": "ears",
+        "weaponArchetype": "claws_fangs",
+        "secondaryColor": 7877903,
+        "weaponColor": 14870768,
+        "eyeColor": 16486972
+      }
+    },
+    "baseStats": { "speed": 13, "reflex": 9, "strength": 8, "agility": 10, "intelligence": 3 },
+    "baseHp": 24,
+    "baseArmor": 5,
+    "baseEvasion": 0.1,
+    "attackCategory": "melee",
+    "damageType": "physical",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 6,
+    "damageMax": 9,
+    "aiBehaviorId": "ai:melee_charger",
+    "abilityIds": [],
+    "xpReward": 20,
+    "scoreValue": 18,
+    "domainAffinities": ["domain:metallurgy", "domain:warfare"],
+    "domainAffinity": { "domain:metallurgy": 6, "domain:warfare": 3 },
+    "threatCost": 2,
+    "minDifficulty": 1,
+    "lootTable": [
+      { "itemId": "item:iron_ore", "minQty": 1, "maxQty": 2, "chance": 0.55 }
+    ],
+    "essenceMin": 3,
+    "essenceMax": 6
+  },
+  {
+    "id": "enemy:ash_archer",
+    "name": "Popielny Łucznik",
+    "description": "Strzelec dystansowy ignorujący półosłony; trzyma dystans i unieruchamia Pętającymi Korzeniami.",
+    "textureKey": "enemy_ash_archer",
+    "weaponProfileId": "eweapon:ash_longbow",
+    "weaponLabel": "Popielny Łuk Długi",
+    "visual": {
+      "shape": "square",
+      "primaryColor": 4674921,
+      "accentColor": 16498468,
+      "character": {
+        "bodyStyle": "agile",
+        "headgear": "feather_cap",
+        "weaponArchetype": "bow",
+        "secondaryColor": 3359061,
+        "weaponColor": 11817737,
+        "eyeColor": 16707722
+      }
+    },
+    "baseStats": { "speed": 9, "reflex": 9, "strength": 5, "agility": 11, "intelligence": 5 },
+    "baseHp": 24,
+    "baseArmor": 2,
+    "baseEvasion": 0.1,
+    "attackCategory": "ranged",
+    "damageType": "piercing",
+    "attackRange": 5,
+    "requiresLos": true,
+    "baseAccuracy": 0.94,
+    "optimalRange": 4,
+    "rangeFalloffPerTile": 0.04,
+    "ignoresHalfCover": true,
+    "damageMin": 5,
+    "damageMax": 9,
+    "aiBehaviorId": "ai:ranged_kiter",
+    "abilityIds": ["ability:entangling_roots"],
+    "xpReward": 24,
+    "scoreValue": 22,
+    "domainAffinities": ["domain:forestry", "domain:warfare"],
+    "domainAffinity": { "domain:forestry": 6, "domain:warfare": 4 },
+    "threatCost": 3,
+    "minDifficulty": 1,
+    "lootTable": [
+      { "itemId": "item:dream_timber", "minQty": 1, "maxQty": 1, "chance": 0.5 },
+      { "itemId": "item:heartwood_bough", "minQty": 1, "maxQty": 1, "chance": 0.25 }
+    ],
+    "essenceMin": 4,
+    "essenceMax": 8
+  },
+  {
+    "id": "enemy:ink_acolyte",
+    "name": "Akolita Atramentu",
+    "description": "Uczony cienia miotający Lancą Arkanów zza pełnych i połowicznych osłon.",
+    "textureKey": "enemy_ink_acolyte",
+    "weaponProfileId": "eweapon:arcane_wand",
+    "weaponLabel": "Grymuar i Różdżka Arkanów",
+    "visual": {
+      "shape": "square",
+      "primaryColor": 3223169,
+      "accentColor": 12616956,
+      "character": {
+        "bodyStyle": "robed",
+        "headgear": "pointed_hood",
+        "weaponArchetype": "tome_wand",
+        "secondaryColor": 1973067,
+        "weaponColor": 11032055,
+        "eyeColor": 15235577
+      }
+    },
+    "baseStats": { "speed": 8, "reflex": 9, "strength": 4, "agility": 7, "intelligence": 12 },
+    "baseHp": 25,
+    "baseArmor": 2,
+    "baseEvasion": 0.08,
+    "attackCategory": "magic",
+    "damageType": "arcane",
+    "attackRange": 4,
+    "requiresLos": true,
+    "baseAccuracy": 0.92,
+    "optimalRange": 3.5,
+    "rangeFalloffPerTile": 0.05,
+    "damageMin": 6,
+    "damageMax": 9,
+    "aiBehaviorId": "ai:ranged_kiter",
+    "abilityIds": ["ability:arcane_lance"],
+    "xpReward": 25,
+    "scoreValue": 24,
+    "domainAffinities": ["domain:arcana"],
+    "domainAffinity": { "domain:arcana": 8 },
+    "threatCost": 3,
+    "minDifficulty": 1,
+    "lootTable": [
+      { "itemId": "item:arcane_dust", "minQty": 1, "maxQty": 2, "chance": 0.55 },
+      { "itemId": "item:ancient_page", "minQty": 1, "maxQty": 1, "chance": 0.15 }
+    ],
+    "essenceMin": 4,
+    "essenceMax": 9
+  },
+  {
+    "id": "enemy:runic_sentinel",
+    "name": "Runiczny Strażnik",
+    "description": "Ciężko opancerzony patrolujący golem; oddaje kontratakiem za każde trafienie z bliska.",
+    "textureKey": "enemy_runic_sentinel",
+    "weaponProfileId": "eweapon:runic_blade_shield",
+    "weaponLabel": "Runiczny Miecz i Tarcza",
+    "visual": {
+      "shape": "square",
+      "primaryColor": 3359061,
+      "accentColor": 3718648,
+      "character": {
+        "bodyStyle": "armored",
+        "headgear": "knight_helm",
+        "weaponArchetype": "sword_shield",
+        "secondaryColor": 1976635,
+        "weaponColor": 13358561,
+        "eyeColor": 3718648
+      }
+    },
+    "baseStats": { "speed": 6, "reflex": 8, "strength": 11, "agility": 5, "intelligence": 8 },
+    "baseHp": 46,
+    "baseArmor": 8,
+    "baseEvasion": 0.02,
+    "attackCategory": "melee",
+    "damageType": "physical",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 8,
+    "damageMax": 12,
+    "aiBehaviorId": "ai:patrol_sentinel",
+    "aiParams": { "aggroRange": 6 },
+    "abilityIds": ["ability:runic_ward", "ability:molten_strike"],
+    "xpReward": 34,
+    "scoreValue": 30,
+    "domainAffinities": ["domain:metallurgy", "domain:warfare", "domain:arcana"],
+    "domainAffinity": { "domain:metallurgy": 6, "domain:warfare": 5, "domain:arcana": 4 },
+    "threatCost": 4,
+    "minDifficulty": 2,
+    "lootTable": [
+      { "itemId": "item:guardian_crest", "minQty": 1, "maxQty": 1, "chance": 0.5 },
+      { "itemId": "item:mithril_shard", "minQty": 1, "maxQty": 1, "chance": 0.2 }
+    ],
+    "essenceMin": 6,
+    "essenceMax": 11,
+    "hooks": {
+      "onTakeDamage": [
+        {
+          "when": {
+            "kind": "and",
+            "conditions": [
+              {
+                "kind": "compare",
+                "left": { "kind": "var", "path": "incomingDamage" },
+                "op": "gt",
+                "right": 0
+              },
+              {
+                "kind": "compare",
+                "left": { "kind": "var", "path": "distance" },
+                "op": "lte",
+                "right": 1
+              },
+              {
+                "kind": "compare",
+                "left": { "kind": "var", "path": "distance" },
+                "op": "gte",
+                "right": 1
+              }
+            ]
+          },
+          "effects": [
+            {
+              "type": "deal_damage",
+              "target": "attacker",
+              "amount": 4,
+              "damageType": "physical",
+              "isCounter": true
+            },
+            {
+              "type": "log_message",
+              "text": "Runiczny Strażnik kontratakuje odłamkami run!",
+              "category": "combat"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "enemy:forge_pyromancer",
+    "name": "Piromanta Kuźni",
+    "description": "Alchemik ognia znaczący pole płonącymi strefami alchemicznego ognia i rzucający Lotne Fiolki.",
+    "textureKey": "enemy_forge_pyromancer",
+    "weaponProfileId": "eweapon:forge_vials",
+    "weaponLabel": "Ogniste Fiolki Kuźni",
+    "visual": {
+      "shape": "square",
+      "primaryColor": 10105874,
+      "accentColor": 16436245,
+      "character": {
+        "bodyStyle": "robed",
+        "headgear": "goggles",
+        "weaponArchetype": "alchemical_vial",
+        "secondaryColor": 8138002,
+        "weaponColor": 16347926,
+        "eyeColor": 16638023
+      }
+    },
+    "baseStats": { "speed": 7, "reflex": 9, "strength": 5, "agility": 7, "intelligence": 12 },
+    "baseHp": 32,
+    "baseArmor": 3,
+    "baseEvasion": 0.06,
+    "attackCategory": "magic",
+    "damageType": "fire",
+    "attackRange": 4,
+    "requiresLos": true,
+    "baseAccuracy": 0.9,
+    "optimalRange": 3,
+    "rangeFalloffPerTile": 0.05,
+    "damageMin": 6,
+    "damageMax": 10,
+    "aiBehaviorId": "ai:zone_controller",
+    "abilityIds": ["ability:volatile_flask", "ability:runic_burst"],
+    "xpReward": 32,
+    "scoreValue": 28,
+    "domainAffinities": ["domain:alchemy", "domain:metallurgy"],
+    "domainAffinity": { "domain:alchemy": 7, "domain:metallurgy": 5 },
+    "threatCost": 4,
+    "minDifficulty": 2,
+    "lootTable": [
+      { "itemId": "item:alchemical_catalyst", "minQty": 1, "maxQty": 1, "chance": 0.5 },
+      { "itemId": "item:iron_ore", "minQty": 1, "maxQty": 1, "chance": 0.4 }
+    ],
+    "essenceMin": 5,
+    "essenceMax": 10
+  }
+]

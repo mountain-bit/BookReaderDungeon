@@ -1,0 +1,155 @@
+[
+  {
+    "id": "ai:melee_charger",
+    "name": "Szarżujący Wojownik",
+    "description": "Bezpośrednio skraca dystans A* do bohatera (w tym sprintem 2 AP) i wyprowadza do 2 ataków lub zdolności wręcz.",
+    "defaultParams": { "aggroRange": 9 },
+    "paramSchema": [
+      {
+        "key": "aggroRange",
+        "label": "Zasięg wykrycia",
+        "description": "Maksymalna odległość wykrycia bohatera przed wyjściem z patrolu.",
+        "min": 2,
+        "max": 20,
+        "step": 1
+      }
+    ],
+    "usesPatrolWaypoints": true,
+    "preferredAbilityIds": ["ability:molten_strike", "ability:whirlwind", "ability:spore_cloud"],
+    "customHandlerId": "ai:melee_charger"
+  },
+  {
+    "id": "ai:ranged_kiter",
+    "name": "Strzelec Dystansowy",
+    "description": "Utrzymuje bezpieczny dystans i osłonę z 4-ray LOS; potrafi strzelać dwukrotnie lub wycofać się po strzale.",
+    "defaultParams": { "aggroRange": 10, "minSafeDist": 2, "maxPreferredDist": 5 },
+    "paramSchema": [
+      {
+        "key": "aggroRange",
+        "label": "Zasięg wykrycia",
+        "min": 3,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "key": "minSafeDist",
+        "label": "Bezpieczny dystans min.",
+        "min": 1,
+        "max": 6,
+        "step": 1
+      },
+      {
+        "key": "maxPreferredDist",
+        "label": "Preferowany zasięg maks.",
+        "min": 2,
+        "max": 10,
+        "step": 1
+      }
+    ],
+    "usesPatrolWaypoints": true,
+    "preferredAbilityIds": [
+      "ability:entangling_roots",
+      "ability:arcane_lance",
+      "ability:spore_cloud",
+      "ability:volatile_flask"
+    ],
+    "customHandlerId": "ai:ranged_kiter"
+  },
+  {
+    "id": "ai:ambush_flanker",
+    "name": "Skrytobójczy Flankujący",
+    "description": "Wykorzystuje Krok Cienia i pozycjonowanie z boku/tyłu bohatera, po czym zadaje szybkie ciosy z flanki.",
+    "defaultParams": { "aggroRange": 9 },
+    "paramSchema": [
+      {
+        "key": "aggroRange",
+        "label": "Zasięg wykrycia",
+        "min": 2,
+        "max": 20,
+        "step": 1
+      }
+    ],
+    "usesPatrolWaypoints": true,
+    "preferredAbilityIds": ["ability:shadow_step", "ability:runic_burst", "ability:spore_cloud"],
+    "customHandlerId": "ai:ambush_flanker"
+  },
+  {
+    "id": "ai:support_healer",
+    "name": "Wspierający Uzdrowiciel",
+    "description": "Leczy i oczyszcza rannych sojuszników, zachowując bezpieczny dystans lub wspierając ogniem w pozostałych AP.",
+    "defaultParams": { "aggroRange": 10, "healHpThreshold": 0.72, "keepDistMin": 3 },
+    "paramSchema": [
+      {
+        "key": "aggroRange",
+        "label": "Zasięg wykrycia",
+        "min": 3,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "key": "healHpThreshold",
+        "label": "Próg PŻ do leczenia",
+        "min": 0.1,
+        "max": 0.95,
+        "step": 0.05
+      },
+      {
+        "key": "keepDistMin",
+        "label": "Minimalny dystans od bohatera",
+        "min": 1,
+        "max": 6,
+        "step": 1
+      }
+    ],
+    "preferredAbilityIds": ["ability:blight_mend", "ability:spore_cloud", "ability:entangling_roots"],
+    "customHandlerId": "ai:support_healer"
+  },
+  {
+    "id": "ai:zone_controller",
+    "name": "Kontroler Stref (Telegrafy AoE)",
+    "description": "Rozkłada strefy telegrafowane (1 AP), a w pozostałym AP przemieszcza się, rzuca zaklęcia AoE lub strzela.",
+    "defaultParams": { "aggroRange": 11, "telegraphDelay": 1 },
+    "paramSchema": [
+      {
+        "key": "aggroRange",
+        "label": "Zasięg wykrycia",
+        "min": 3,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "key": "telegraphDelay",
+        "label": "Opóźnienie telegrafu (tury)",
+        "min": 1,
+        "max": 3,
+        "step": 1
+      }
+    ],
+    "preferredAbilityIds": [
+      "ability:volatile_flask",
+      "ability:runic_burst",
+      "ability:arcane_lance",
+      "ability:spore_cloud",
+      "ability:molten_strike"
+    ],
+    "customHandlerId": "ai:zone_controller"
+  },
+  {
+    "id": "ai:patrol_sentinel",
+    "name": "Patrolujący Strażnik",
+    "description": "Pilnuje trasy patrolu; po wykryciu bohatera aktywuje Runiczną Barierę, naciera lub kontruje w zwarciu.",
+    "defaultParams": { "aggroRange": 6 },
+    "paramSchema": [
+      {
+        "key": "aggroRange",
+        "label": "Zasięg alarmowy patrolu",
+        "min": 2,
+        "max": 15,
+        "step": 1
+      }
+    ],
+    "usesPatrolWaypoints": true,
+    "preferredAbilityIds": ["ability:runic_ward", "ability:molten_strike"],
+    "customHandlerId": "ai:patrol_sentinel"
+  }
+]

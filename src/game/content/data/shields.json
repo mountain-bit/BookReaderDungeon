@@ -1,0 +1,88 @@
+[
+  {
+    "id": "shield:oak_buckler",
+    "name": "Dębowy Puklerz",
+    "description": "Lekka tarcza (+2 pancerza, 18% bloku redukującego 40% dmg); udany blok daje +1 darmowego ruchu.",
+    "armorRating": 2,
+    "armorPerEnhancement": 1,
+    "blockChance": 0.18,
+    "blockChancePerEnhancement": 0.02,
+    "blockDamageReduction": 0.4,
+    "raiseShieldBonusBlock": 0.2,
+    "raiseShieldBonusArmor": 3,
+    "domainId": "domain:forestry",
+    "tier": 1,
+    "minHeroLevel": 1,
+    "iconKey": "shield_oak_buckler",
+    "tags": ["light", "shield"],
+    "visual": { "shape": "circle", "primaryColor": 8736014, "glyph": "Sh" },
+    "hooks": {
+      "onTakeDamage": [
+        {
+          "when": { "kind": "flag", "name": "wasBlocked" },
+          "effects": [
+            {
+              "type": "grant_mp",
+              "target": "defender",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "shield:iron_kite_shield",
+    "name": "Żelazna Pawęż",
+    "description": "Solidna tarcza (+4 pancerza, 28% bloku redukującego 55% dmg); przy bloku wręcz kontratakuje.",
+    "armorRating": 4,
+    "armorPerEnhancement": 1,
+    "blockChance": 0.28,
+    "blockChancePerEnhancement": 0.02,
+    "blockDamageReduction": 0.55,
+    "raiseShieldBonusBlock": 0.25,
+    "raiseShieldBonusArmor": 5,
+    "domainId": "domain:metallurgy",
+    "tier": 2,
+    "minHeroLevel": 2,
+    "iconKey": "shield_iron_kite",
+    "tags": ["heavy", "forged", "shield"],
+    "visual": { "shape": "square", "primaryColor": 9741240, "glyph": "Ks" },
+    "hooks": {
+      "customHandlerId": "shield:iron_kite_shield"
+    }
+  },
+  {
+    "id": "shield:runic_aegis",
+    "name": "Runiczna Egida",
+    "description": "Magiczna tarcza (+3 pancerza, 22% bloku, blokuje także magię i odnawia 4 Many przy bloku).",
+    "armorRating": 3,
+    "armorPerEnhancement": 1,
+    "blockChance": 0.22,
+    "blockChancePerEnhancement": 0.02,
+    "blockDamageReduction": 0.45,
+    "raiseShieldBonusBlock": 0.22,
+    "raiseShieldBonusArmor": 4,
+    "domainId": "domain:arcana",
+    "tier": 2,
+    "minHeroLevel": 2,
+    "iconKey": "shield_runic_aegis",
+    "tags": ["arcane", "shield"],
+    "visual": { "shape": "hex", "primaryColor": 8072383, "glyph": "Eg" },
+    "hooks": {
+      "flags": { "canBlockMagic": true },
+      "onTakeDamage": [
+        {
+          "when": { "kind": "flag", "name": "wasBlocked" },
+          "effects": [
+            {
+              "type": "restore_mana",
+              "target": "defender",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

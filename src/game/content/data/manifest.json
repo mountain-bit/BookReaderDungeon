@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "pack:core",
+  "packId": "core",
+  "name": "GraBookReaders Core Pack",
+  "version": "1.0.0",
+  "description": "Domyślna paczka wszystkich 19 rejestrów, 4 bibliotek i konfiguracji balansu gry GraBookReaders."
+}

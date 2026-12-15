@@ -1,0 +1,786 @@
+{
+  "books": {
+    "maxTraitsPerBook": 3,
+    "powerCurve": {
+      "levelBaseCurve": {
+        "kind": "polynomial",
+        "base": 12,
+        "linear": 14,
+        "quadratic": 2
+      },
+      "traitPowerWeights": [
+        6,
+        4,
+        3
+      ],
+      "specialResonanceBase": 4,
+      "specialResonancePerLevel": 1.5,
+      "multiTraitSynergyPerExtraTraitPerLevel": 1
+    },
+    "baseValueCurve": {
+      "commonCurve": {
+        "kind": "polynomial",
+        "base": 19.5,
+        "linear": 12,
+        "quadratic": 2.5
+      },
+      "specialBookValueMultiplier": 1.55,
+      "specialTraitLevelMultiplierBonus": 0.06,
+      "specialExtraTraitMultiplierBonus": 0.16,
+      "minBaseValue": 1
+    },
+    "titles": {
+      "tier1MaxLevel": 3,
+      "tier2MaxLevel": 7,
+      "tier3MaxLevel": 12,
+      "tier4MaxLevel": 17,
+      "commonTitlePatterns": {
+        "1": [
+          "Zapiski ze Snu {R}",
+          "Zwykły Pamiętnik {R}",
+          "Szkicownik Wędrowca {R}",
+          "Zeszyt Opowieści {R}",
+          "Krótka Kronika {R}"
+        ],
+        "2": [
+          "Opowieści Wędrowca {R}",
+          "Dziennik Śniącego {R}",
+          "Zbiór Baśni {R}",
+          "Podręcznik Podróżnika {R}",
+          "Almanach Snów {R}"
+        ],
+        "3": [
+          "Księga Opowieści {R}",
+          "Wielki Dziennik Snu {R}",
+          "Kronika Dawnych Dni {R}",
+          "Antologia Wędrówek {R}"
+        ],
+        "4": [
+          "Obszerna Kronika Snów {R}",
+          "Złoty Zbiór Opowieści {R}",
+          "Monumentalny Almanach {R}"
+        ],
+        "5": [
+          "Wielka Księga Snów {R}",
+          "Epos Śniących {R}",
+          "Arcydzieło Kronikarza {R}"
+        ]
+      },
+      "defaultTitlePatterns": {
+        "1": [
+          "Notatki o {motifLoc} {R}",
+          "Szkice z {domGen} {R}"
+        ],
+        "2": [
+          "Traktat {domGen} {R}",
+          "Poradnik {motifGen} {R}"
+        ],
+        "3": [
+          "Kronika {motifGen}{secSuf} {R}",
+          "Kodeks {domGen} {R}"
+        ],
+        "4": [
+          "Wielki Grymuar {domGen}{secSuf} {R}",
+          "Kompendium {motifGen}{secSuf} {R}"
+        ],
+        "5": [
+          "Arcydzieło {domGen} {R}",
+          "Wieczna Księga {motifGen}{secSuf} {R}"
+        ]
+      }
+    },
+    "starterPamphlet": {
+      "emergencyTitle": "Zniszczona Broszura Zakładowa I",
+      "emergencyLevel": 1,
+      "emergencyBaseValue": 8
+    }
+  },
+  "dreamSynthesis": {
+    "scoring": {
+      "minDreamScore": 30,
+      "victoryScoreMultiplier": 1.35,
+      "defeatScoreMultiplier": 0.85,
+      "dreamEssenceScoreRate": 0.75,
+      "levelGainScoreBonus": 25,
+      "bossDefeatedScoreBonus": 180,
+      "fullClearBonus": 120,
+      "resourceDomainWeight": 0.8,
+      "consumedResonanceRate": 0.2,
+      "echoBudgetMin": 15,
+      "echoBudgetActiveRate": 0.25,
+      "echoFallbackMultiplier": 100
+    },
+    "levelThresholds": {
+      "formulaCoefficient": 35,
+      "formulaExponent": 1.58,
+      "formulaLinear": 25
+    },
+    "progressionCap": {
+      "victoryLevelStepCap": 3,
+      "defeatLevelStepCap": 1,
+      "multiBookBonusThreshold": 3,
+      "multiBookLevelStepBonus": 1
+    },
+    "commonBooks": {
+      "minCount": 2,
+      "maxCount": 5,
+      "levelOffsetPerPrimaryLevel": 35,
+      "thirdBookScoreThreshold": 160,
+      "thirdBookArenaClearMin": 2,
+      "thirdBookArenaClearScoreMin": 110,
+      "fourthBookScoreThreshold": 480,
+      "fourthBookLevelOffsetMultiplier": 1.8,
+      "fourthBookVictoryScoreThreshold": 320,
+      "fifthBookScoreThreshold": 1100,
+      "fifthBookLevelOffsetMultiplier": 2.5,
+      "fifthBookMinArenasCleared": 4,
+      "secondBookVictoryMaxDrop": 1,
+      "secondBookDefeatDrop": 1,
+      "extraBookRandomDropChance": 0.35,
+      "extraBookRandomDropAmount": 1
+    },
+    "specialBooks": {
+      "maxPerDream": 2,
+      "minActiveDomainPoints": 20,
+      "baseChance": 0.06,
+      "activityScaleDivisor": 500,
+      "maxActivityBonus": 0.24,
+      "concentrationThreshold": 0.45,
+      "concentrationSlope": 0.2,
+      "bossDefeatedBonus": 0.12,
+      "victoryBonus": 0.06,
+      "consumedSpecialBonusEach": 0.04,
+      "maxConsumedSpecialBonus": 0.08,
+      "maxFirstSpecialChance": 0.55,
+      "secondSpecialMinScore": 1200,
+      "secondSpecialMinSecondDomainPts": 40,
+      "secondSpecialChanceScoreOffset": 1000,
+      "secondSpecialChanceDivisor": 8000,
+      "secondSpecialChanceMin": 0.04,
+      "secondSpecialChanceMax": 0.15,
+      "secondSpecialLevelDrop": 1
+    },
+    "traitDistribution": {
+      "lowTierMaxBookLevel": 4,
+      "lowTierOneTraitChance": 0.85,
+      "midTierMaxBookLevel": 11,
+      "midTierOneTraitChance": 0.45,
+      "midTierTwoTraitsCumulativeChance": 0.9,
+      "highTierOneTraitChance": 0.15,
+      "highTierTwoTraitsCumulativeChance": 0.7,
+      "primaryFirstTraitWeightExponent": 1.25,
+      "traitLevelRatios": {
+        "slot0": {
+          "base": 0.65,
+          "probSlope": 0.35,
+          "jitter": 0.08,
+          "min": 0.55,
+          "max": 1
+        },
+        "slot1": {
+          "base": 0.35,
+          "probSlope": 0.45,
+          "jitter": 0.08,
+          "min": 0.25,
+          "max": 0.85
+        },
+        "slot2": {
+          "base": 0.2,
+          "probSlope": 0.35,
+          "jitter": 0.05,
+          "min": 0.15,
+          "max": 0.65
+        }
+      }
+    }
+  },
+  "hero": {
+    "progression": {
+      "xpToNextLevelCurve": {
+        "kind": "linear",
+        "base": 40,
+        "perLevel": 35
+      },
+      "maxEnhancementLevel": 5,
+      "levelUpStatPoints": 3,
+      "minGrowthWeight": 0.1,
+      "inRunFeatEveryNLevels": null,
+      "inRunFeatSelectionMode": "none",
+      "generator": {
+        "bookPowerDivisor": 8,
+        "bookPowerExponent": 0.5,
+        "minStartingLevel": 1,
+        "statPointsPerStartingLevel": 3,
+        "generatorBonusStatEveryNLevels": 4,
+        "domainStatBlendWeight": 0.45,
+        "classStatBlendWeightWithDomains": 0.55,
+        "classStatBlendWeightNoDomains": 0.85,
+        "uniformStatBlendWeightNoDomains": 0.15,
+        "minBlendedStatWeight": 0.05,
+        "candidateVarianceMinStatFloor": 3,
+        "classBaseScore": 1,
+        "classAffinityDomainWeight": 3,
+        "classTagOverlapWeight": 1.2,
+        "weaponCountThreshold3": 7,
+        "weaponCountThreshold2": 3,
+        "weaponCountLevel2SecondChance": 0.45,
+        "weaponWeightBase": 0.5,
+        "weaponPrimaryClassTagWeight": 3,
+        "weaponPrimaryDomainTagWeight": 1.2,
+        "weaponSecondaryDomainTagWeight": 2.5,
+        "weaponSecondaryClassTagWeight": 1.5,
+        "weaponDiversityApBonus": 1.2,
+        "weaponDiversityRangeBonus": 1.5,
+        "weaponDomainMatchBonus": 1.5,
+        "enhancementLevelStepDivisor": 3,
+        "bonusDomainMinPrimaryDomainLevel": 3,
+        "armorWeightBase": 0.5,
+        "armorPreferredWeightBonus": 3.5,
+        "armorDomainMatchBonus": 1.2,
+        "shieldWeightBase": 1,
+        "shieldDomainMatchBonus": 1.5,
+        "featRollBaseCount": 1,
+        "featRollEveryNLevels": 3,
+        "featRollMaxCount": 6,
+        "featWeightBase": 0.5,
+        "featClassPoolBonus": 3,
+        "featDomainTagWeight": 2.5,
+        "featRequiredDomainBonus": 2,
+        "firstNames": [
+          "Aelira",
+          "Bram",
+          "Cyra",
+          "Dorian",
+          "Elara",
+          "Fenris",
+          "Galdor",
+          "Hilda",
+          "Iven",
+          "Jora",
+          "Kael",
+          "Lyra",
+          "Marek",
+          "Nadia",
+          "Orin",
+          "Sera",
+          "Torin",
+          "Vesper"
+        ]
+      }
+    },
+    "statFormulas": {
+      "minBaseStat": 1,
+      "hpBase": 30,
+      "hpPerLevel": 8,
+      "hpPerStrength": 4,
+      "manaBase": 10,
+      "manaPerLevel": 2,
+      "manaPerIntelligence": 3,
+      "movementPointsBase": 2,
+      "movementPointsSpeedDivisor": 3,
+      "baseActionPoints": 2,
+      "apReflexThresholds": [
+        10,
+        18,
+        28
+      ],
+      "meleeAttackBonusPerStrength": 0.5,
+      "rangedAttackBonusPerAgility": 0.5,
+      "spellPowerPerIntelligence": 1,
+      "weaponSpellPowerCoeff": 0.5,
+      "evasionPerAgility": 0.012,
+      "evasionPerSpeed": 0.005,
+      "critChanceBase": 0.05,
+      "critChancePerAgility": 0.01,
+      "critChancePerReflex": 0.008,
+      "critMultiplierBase": 1.5,
+      "manaRegenBase": 2,
+      "manaRegenIntelligenceDivisor": 3,
+      "initiativeReflexWeight": 2,
+      "initiativeSpeedWeight": 1,
+      "derivedClamps": {
+        "maxHpMin": 1,
+        "maxManaMin": 0,
+        "movementPoints": {
+          "min": 0,
+          "max": 12
+        },
+        "actionPointsPerTurn": {
+          "min": 0,
+          "max": 6
+        },
+        "evasionChance": {
+          "min": 0,
+          "max": 0.75
+        },
+        "critChance": {
+          "min": 0,
+          "max": 1
+        },
+        "critMultiplier": {
+          "min": 1,
+          "max": 4
+        },
+        "blockChance": {
+          "min": 0,
+          "max": 0.75
+        },
+        "blockDamageReduction": {
+          "min": 0,
+          "max": 0.85
+        }
+      },
+      "equipment": {
+        "unarmedBaseDamageMin": 2,
+        "unarmedBaseDamageMax": 4,
+        "unarmedStrengthScaling": 0.5,
+        "unarmedApCost": 1,
+        "defendNoShieldMinArmorBonus": 3,
+        "defendNoShieldArmorRatio": 0.5,
+        "firstWeaponSwitchApCost": 0,
+        "subsequentWeaponSwitchApCost": 1
+      }
+    }
+  },
+  "combat": {
+    "armorMitigationBase": 100,
+    "armorMitigationFactor": 4,
+    "attackCritChanceCap": 0.95,
+    "enemyCritChanceCap": 0.75,
+    "raiseShieldBlockChanceCap": 0.9,
+    "arenaClearedBonusScore": 25,
+    "maxAiStepsPerTurn": 8,
+    "enemyTelegraphApCost": 1,
+    "defaultTileStatusDuration": 2,
+    "coverLos": {
+      "cornerEpsilon": 0.02,
+      "unitProvidesCover": true,
+      "ignoreAttackerAdjacentHalfCover": true,
+      "diagonalPinchBlocksFull": true,
+      "minVisibleRaysToSee": 1,
+      "rayWeights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "halfCoverBaseWeight": 0.65,
+      "halfCoverStackDecay": 0.8,
+      "halfCoverMinBaseWeight": 0.25,
+      "halfCoverMinClampedWeight": 0.1,
+      "coverPenaltyMultiplierMax": 2,
+      "defaultOptimalRangeRatio": 0.6,
+      "fallbackOptimalRangeInfinite": 4,
+      "defaultRangeFalloffPerTile": 0.06,
+      "weaponFallbackRangeFalloff": 0.05,
+      "minDistanceWeight": 0.35,
+      "maxDefenderEvasion": 0.75,
+      "minBaseCombatAccuracy": 0.15,
+      "minFinalHitChance": 0.05,
+      "defaultWeaponAccuracy": 0.95,
+      "defaultEnemyAccuracy": 0.9,
+      "defaultAbilityAccuracy": 0.92
+    }
+  },
+  "terrain": {
+    "tiles": {
+      "floor": {
+        "walkable": true,
+        "coverLevel": "none",
+        "blocksLos": false,
+        "moveCost": 1,
+        "defenseBonus": 0
+      },
+      "wall": {
+        "walkable": false,
+        "coverLevel": "full",
+        "blocksLos": true,
+        "moveCost": null,
+        "defenseBonus": 0
+      },
+      "low_cover": {
+        "walkable": false,
+        "coverLevel": "half",
+        "blocksLos": false,
+        "moveCost": null,
+        "defenseBonus": 0
+      },
+      "water": {
+        "walkable": false,
+        "coverLevel": "none",
+        "blocksLos": false,
+        "moveCost": null,
+        "defenseBonus": 0
+      },
+      "brush": {
+        "walkable": true,
+        "coverLevel": "half",
+        "blocksLos": false,
+        "moveCost": 2,
+        "defenseBonus": 1
+      },
+      "hazard": {
+        "walkable": true,
+        "coverLevel": "none",
+        "blocksLos": false,
+        "moveCost": 2,
+        "defenseBonus": 0,
+        "onStepDamage": 4
+      },
+      "exit_portal": {
+        "walkable": true,
+        "coverLevel": "none",
+        "blocksLos": false,
+        "moveCost": 1,
+        "defenseBonus": 0
+      }
+    },
+    "impassableWhenIgnoringTerrain": [
+      "wall"
+    ]
+  },
+  "enemies": {
+    "hpCurve": {
+      "kind": "linear",
+      "base": 1,
+      "perLevel": 0.14
+    },
+    "damageCurve": {
+      "kind": "linear",
+      "base": 1,
+      "perLevel": 0.1
+    },
+    "xpCurve": {
+      "kind": "linear",
+      "base": 1,
+      "perLevel": 0
+    },
+    "essenceCurve": {
+      "kind": "linear",
+      "base": 1,
+      "perLevel": 0
+    },
+    "statBonusPerLevel": 0.5,
+    "statGrowthMultipliers": {
+      "speed": 0.4,
+      "reflex": 0.3,
+      "strength": 1,
+      "agility": 0.6,
+      "intelligence": 0.6
+    },
+    "armorPerLevel": 0.5,
+    "evasionPerLevel": 0,
+    "accuracyBonusPerLevel": 0,
+    "apBase": 2,
+    "apReflexThresholds": [
+      10,
+      18,
+      28
+    ],
+    "mpBase": 2,
+    "mpSpeedDivisor": 3,
+    "baseCritChance": 0.05,
+    "baseCritMultiplier": 1.5,
+    "meleeAttackBonusPerStrength": 0.5,
+    "rangedAttackBonusPerAgility": 0.5,
+    "spellPowerPerIntelligence": 1,
+    "caps": {
+      "minStat": 1,
+      "maxStat": 999,
+      "maxHp": 9999,
+      "maxArmor": 200,
+      "maxMovementPoints": 20,
+      "maxActionPoints": 6,
+      "maxEvasion": 0.75,
+      "maxCritChance": 0.75,
+      "maxCritMultiplier": 4,
+      "maxBlockChance": 0.85,
+      "maxBlockDamageReduction": 0.85
+    },
+    "eliteModifiers": {
+      "hpMultiplier": 1,
+      "damageMultiplier": 1,
+      "armorBonus": 0,
+      "xpMultiplier": 1,
+      "essenceMultiplier": 1
+    }
+  },
+  "bosses": {
+    "hpCurve": {
+      "kind": "linear",
+      "base": 1,
+      "perLevel": 0.14
+    },
+    "damageCurve": {
+      "kind": "linear",
+      "base": 1,
+      "perLevel": 0.1
+    },
+    "xpCurve": {
+      "kind": "linear",
+      "base": 1,
+      "perLevel": 0
+    },
+    "essenceCurve": {
+      "kind": "linear",
+      "base": 1,
+      "perLevel": 0
+    },
+    "statBonusPerLevel": 0.5,
+    "armorPerLevel": 0.5,
+    "evasionPerLevel": 0,
+    "summonedMinionLevelOffset": 0,
+    "allowMultiPhaseTransitionPerHit": false,
+    "phaseTelegraphDefaultDelay": 1
+  },
+  "arenaGen": {
+    "dimensionsByNodeType": {
+      "resource_grove": {
+        "width": 11,
+        "height": 8
+      },
+      "combat_arena": {
+        "width": 12,
+        "height": 9
+      },
+      "elite_arena": {
+        "width": 13,
+        "height": 9
+      },
+      "boss_arena": {
+        "width": 14,
+        "height": 10
+      }
+    },
+    "heroStartSafeRadius": 1,
+    "exitPortalSafeRadius": 1,
+    "fallbackBiomeTerrainWeights": {
+      "floor": 62,
+      "brush": 14,
+      "low_cover": 11,
+      "wall": 7,
+      "water": 3,
+      "hazard": 3
+    },
+    "maxBlockedTileRatio": 0.25,
+    "maxHazardTileRatio": 0.1,
+    "corridorHorizontalBias": 0.55,
+    "minReachableInteriorRatio": 0.45,
+    "repairStripHalfHeight": 1,
+    "encounterBudgets": {
+      "resource_grove": {
+        "baseBudget": 0,
+        "perDifficulty": 2,
+        "minBudget": 2,
+        "maxEnemies": 2
+      },
+      "combat_arena": {
+        "baseBudget": 3,
+        "perDifficulty": 2,
+        "minBudget": 0,
+        "maxEnemies": 4
+      },
+      "elite_arena": {
+        "baseBudget": 5,
+        "perDifficulty": 3,
+        "minBudget": 0,
+        "maxEnemies": 5
+      }
+    },
+    "minEnemyBudgetRemainder": 2,
+    "domainAffinitySpawnWeight": 3,
+    "nonAffinitySpawnWeight": 1,
+    "minHeroSpawnDistancePrimary": 4,
+    "minHeroSpawnDistanceFallback": 3,
+    "bossArena": {
+      "bossMinHeroDist": 5,
+      "bossPreferRightSideXRatio": 0.6,
+      "escortMinDifficulty": 3,
+      "escortCount": 1,
+      "escortLevelDelta": -1,
+      "escortMinHeroDist": 4
+    },
+    "interactableCountRangeByNodeType": {
+      "resource_grove": {
+        "min": 4,
+        "max": 6
+      },
+      "combat_arena": {
+        "min": 2,
+        "max": 4
+      },
+      "elite_arena": {
+        "min": 2,
+        "max": 3
+      },
+      "boss_arena": {
+        "min": 2,
+        "max": 3
+      }
+    },
+    "interactableMinHeroDist": 2,
+    "interactableDomainAffinityWeight": 3,
+    "patrolDistanceMin": 2,
+    "patrolDistanceMax": 4,
+    "presetSelectionChanceByNodeType": {
+      "resource_grove": 0,
+      "combat_arena": 0,
+      "elite_arena": 0,
+      "boss_arena": 0
+    }
+  },
+  "dreamMap": {
+    "minLayers": 5,
+    "maxLayers": 7,
+    "baseLayers": 5,
+    "difficultyLevelsPerExtraLayer": 4,
+    "midLayerWidthMin": 2,
+    "midLayerWidthMax": 3,
+    "midLayerNodeWeights": {
+      "combat_arena": 50,
+      "resource_grove": 25,
+      "elite_arena": 20,
+      "vendor_camp": 15
+    },
+    "eliteMinLayer": 2,
+    "extraBranchChance": 0.45,
+    "primaryBiomeNodeChance": 0.6,
+    "bossMatchingDomainWeight": 3,
+    "bossOtherDomainWeight": 1,
+    "bossAffordableDifficultyWeight": 1.5,
+    "bossHighDifficultyWeight": 0.6,
+    "difficultyCurve": {
+      "layerStepSize": 2,
+      "layerGainPerStep": 1,
+      "nodeTypeOffset": {
+        "combat_arena": 0,
+        "resource_grove": 0,
+        "elite_arena": 0,
+        "vendor_camp": 0,
+        "boss_arena": 1
+      }
+    },
+    "previewEnemyCountRanges": {
+      "vendor_camp": {
+        "min": 0,
+        "max": 0
+      },
+      "boss_arena": {
+        "min": 1,
+        "max": 1
+      },
+      "resource_grove": {
+        "min": 1,
+        "max": 2
+      },
+      "combat_arena": {
+        "min": 2,
+        "max": 4
+      },
+      "elite_arena": {
+        "min": 3,
+        "max": 5
+      }
+    }
+  },
+  "bookshopPricing": {
+    "policyMultipliers": {
+      "discount": {
+        "priceMultiplier": 0.85,
+        "demandDelta": 0.16
+      },
+      "fair": {
+        "priceMultiplier": 1,
+        "demandDelta": 0
+      },
+      "premium": {
+        "priceMultiplier": 1.25,
+        "demandDelta": -0.14
+      }
+    },
+    "beautyMultiplierPerPoint": 0.008,
+    "beautyMultiplierMaxBonus": 0.45,
+    "reputationMultiplierPerPoint": 0.001,
+    "reputationMultiplierMaxBonus": 0.4,
+    "minShelfMultiplier": 0.25,
+    "minAuraMultiplier": 0.5,
+    "minEventMultiplier": 0.4,
+    "minAskingPrice": 1,
+    "quickSellBaseValueRatio": 0.65,
+    "shopTierReputationThresholds": [
+      0,
+      50,
+      150,
+      300,
+      500
+    ]
+  },
+  "bookshopEconomy": {
+    "initialBookshop": {
+      "startingGold": 60,
+      "startingReputation": 0,
+      "startingShopTier": 1,
+      "startingGridWidth": 8,
+      "startingGridHeight": 6,
+      "starterShelfId": "shelf:oak_general",
+      "starterShelfPos": {
+        "x": 2,
+        "y": 1
+      },
+      "starterBookCount": 2
+    },
+    "initialMeta": {
+      "maxDreamBookSlots": 2,
+      "heroCandidateCount": 3,
+      "rerollsPerDream": 1,
+      "startingHeroBonusLevels": 0,
+      "maxStorageBooks": 12
+    },
+    "visitors": {
+      "baseVisitors": 3,
+      "visitorsPerShopTier": 1,
+      "beautyPerExtraVisitor": 15,
+      "reputationPerExtraVisitor": 60,
+      "minVisitors": 2,
+      "maxVisitors": 16,
+      "minBudgetMultiplier": 0.5
+    },
+    "commissions": {
+      "maxActiveCommissions": 3,
+      "minDurationDays": 1
+    },
+    "shopEvents": {
+      "minWeight": 0.1,
+      "defaultRequiredShopTier": 1
+    },
+    "customerOfferEvaluation": {
+      "specialWillingnessMultiplier": 1.25,
+      "minWillingToPayGold": 10,
+      "maxAskingToWillingRatio": 1.15,
+      "baseBuyProbability": 0.52,
+      "domainMatchBuyProbBonus": 0.22,
+      "levelRangeMatchBuyProbBonus": 0.1,
+      "overBudgetBuyProbPenalty": 0.18,
+      "specialWillingnessBuyProbBonus": 0.1,
+      "minBuyProbability": 0.15,
+      "maxBuyProbability": 0.97,
+      "utilityDomainMatchScore": 40,
+      "utilityDomainMismatchScore": 10,
+      "utilityLevelRangeMatchScore": 20,
+      "utilityLevelRangeMismatchScore": 5,
+      "utilityPriceWeight": 0.4,
+      "utilityDemandDeltaWeight": 25,
+      "utilitySpecialBoostScore": 30,
+      "specialBoostBonusReputation": 3
+    }
+  },
+  "vendors": {
+    "essencePriceScalePerDifficulty": 0,
+    "defaultMaxOffersPerVendor": 4,
+    "buyItemTradeValueMultiplier": 0.9,
+    "buyItemMinEssencePrice": 8,
+    "sellItemEssenceMultiplier": 1,
+    "defaultHealHpRatio": 0.5,
+    "defaultRestoreManaRatio": 0.6
+  }
+}

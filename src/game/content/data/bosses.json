@@ -1,0 +1,376 @@
+[
+  {
+    "id": "boss:thorn_matriarch",
+    "name": "Matriarcha Cierni",
+    "description": "Pradawna strażniczka dzikich stronic; splata zarośla, przywołuje zarodniki i walczy coraz dzikiej.",
+    "textureKey": "boss_thorn_matriarch",
+    "weaponProfileId": "eweapon:thorn_scepter",
+    "weaponLabel": "Berło Ciernistych Pnączy",
+    "visual": {
+      "shape": "boss",
+      "primaryColor": 1332013,
+      "accentColor": 4906624,
+      "character": {
+        "bodyStyle": "boss_nature",
+        "headgear": "antler_crown",
+        "weaponArchetype": "thorn_staff",
+        "secondaryColor": 339478,
+        "weaponColor": 8702998,
+        "eyeColor": 4906624,
+        "isBoss": true
+      }
+    },
+    "baseStats": { "speed": 8, "reflex": 10, "strength": 11, "agility": 9, "intelligence": 12 },
+    "baseHp": 115,
+    "baseArmor": 5,
+    "baseEvasion": 0.08,
+    "attackCategory": "ranged",
+    "damageType": "nature",
+    "attackRange": 4,
+    "requiresLos": true,
+    "baseAccuracy": 0.94,
+    "optimalRange": 3,
+    "rangeFalloffPerTile": 0.04,
+    "damageMin": 8,
+    "damageMax": 13,
+    "aiBehaviorId": "ai:ranged_kiter",
+    "abilityIds": ["ability:entangling_roots", "ability:spore_cloud"],
+    "xpReward": 120,
+    "scoreValue": 90,
+    "domainAffinities": ["domain:forestry", "domain:biology"],
+    "domainAffinity": { "domain:forestry": 20, "domain:biology": 16 },
+    "threatCost": 10,
+    "minDifficulty": 1,
+    "lootTable": [],
+    "essenceMin": 18,
+    "essenceMax": 28,
+    "clearsMinionsOnDeath": true,
+    "guaranteedDomainPoints": { "domain:forestry": 18, "domain:biology": 14 },
+    "guaranteedLoot": [
+      { "itemId": "item:heartwood_bough", "quantity": 2 },
+      { "itemId": "item:spore_cap", "quantity": 1 }
+    ],
+    "bossScoreValue": 160,
+    "phases": [
+      {
+        "phaseIndex": 0,
+        "title": "Korzenna Wartowniczka",
+        "aiBehaviorId": "ai:ranged_kiter",
+        "onPhaseEnter": {
+          "narrativeLog": "Matriarcha Cierni oplata arenę korzeniami."
+        }
+      },
+      {
+        "phaseIndex": 1,
+        "title": "Przebudzenie Kniei",
+        "triggerHpRatioLte": 0.65,
+        "aiBehaviorId": "ai:zone_controller",
+        "statBonuses": { "armorRating": 2 },
+        "onPhaseEnter": {
+          "summonedEnemies": [
+            { "enemyId": "enemy:spore_shambler", "pos": { "x": -1, "y": 0 } }
+          ],
+          "mutatedTiles": [
+            { "pos": { "x": 1, "y": 1 }, "newTile": "brush" }
+          ],
+          "addedTelegraphs": [
+            {
+              "label": "Deszcz Cierni",
+              "tileOffsets": [
+                { "x": 0, "y": 0 },
+                { "x": -1, "y": 0 },
+                { "x": 1, "y": 0 },
+                { "x": 0, "y": -1 },
+                { "x": 0, "y": 1 }
+              ],
+              "damageMin": 10,
+              "damageMax": 15,
+              "damageType": "nature",
+              "delayTurns": 1,
+              "statusId": "status:poisoned",
+              "statusDuration": 2,
+              "statusStacks": 1
+            }
+          ],
+          "narrativeLog": "Matriarcha Cierni przyzywa Grzybowego Trupa i rozsiewa Deszcz Cierni!"
+        }
+      },
+      {
+        "phaseIndex": 2,
+        "title": "Furia Matki Cierni",
+        "triggerHpRatioLte": 0.3,
+        "aiBehaviorId": "ai:melee_charger",
+        "unlockedAbilityIds": ["ability:whirlwind", "ability:blight_mend"],
+        "statBonuses": { "movementPoints": 2 },
+        "damageMultiplier": 1.35,
+        "onPhaseEnter": {
+          "cleanseNegativeStatuses": true,
+          "appliedSelfStatuses": [
+            { "statusId": "status:haste", "remainingTurns": 2, "stacks": 1 }
+          ],
+          "narrativeLog": "Matriarcha zrzuca pęta i wpada w szał Młyńca!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss:forge_colossus",
+    "name": "Kolos z Żarzącej Kuźni",
+    "description": "Potężny tytan wykuty z żywej stali; z każdą fazą rozgrzewa pancerz i zamienia arenę w żar.",
+    "textureKey": "boss_forge_colossus",
+    "weaponProfileId": "eweapon:colossus_hammer",
+    "weaponLabel": "Rozżarzony Młot Kuźni",
+    "visual": {
+      "shape": "boss",
+      "primaryColor": 2565930,
+      "accentColor": 16347926,
+      "character": {
+        "bodyStyle": "boss_colossus",
+        "headgear": "furnace_crown",
+        "weaponArchetype": "colossus_hammer",
+        "secondaryColor": 1579035,
+        "weaponColor": 16486972,
+        "eyeColor": 16436245,
+        "isBoss": true
+      }
+    },
+    "baseStats": { "speed": 6, "reflex": 8, "strength": 15, "agility": 5, "intelligence": 8 },
+    "baseHp": 135,
+    "baseArmor": 9,
+    "baseEvasion": 0.02,
+    "attackCategory": "melee",
+    "damageType": "physical",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 11,
+    "damageMax": 17,
+    "aiBehaviorId": "ai:melee_charger",
+    "abilityIds": ["ability:molten_strike", "ability:runic_ward"],
+    "xpReward": 140,
+    "scoreValue": 105,
+    "domainAffinities": ["domain:metallurgy", "domain:warfare"],
+    "domainAffinity": { "domain:metallurgy": 22, "domain:warfare": 16 },
+    "threatCost": 11,
+    "minDifficulty": 1,
+    "lootTable": [],
+    "essenceMin": 22,
+    "essenceMax": 32,
+    "clearsMinionsOnDeath": true,
+    "guaranteedDomainPoints": { "domain:metallurgy": 20, "domain:warfare": 15 },
+    "guaranteedLoot": [
+      { "itemId": "item:mithril_shard", "quantity": 2 },
+      { "itemId": "item:guardian_crest", "quantity": 1 }
+    ],
+    "bossScoreValue": 185,
+    "phases": [
+      {
+        "phaseIndex": 0,
+        "title": "Żelazny Bastion",
+        "aiBehaviorId": "ai:melee_charger",
+        "onPhaseEnter": {
+          "narrativeLog": "Kolos z Kuźni wkracza ciężkim krokiem."
+        }
+      },
+      {
+        "phaseIndex": 1,
+        "title": "Rozgrzany Piec",
+        "triggerHpRatioLte": 0.65,
+        "aiBehaviorId": "ai:zone_controller",
+        "statBonuses": { "armorRating": 3 },
+        "phaseHooks": {
+          "onAfterHit": [
+            {
+              "effects": [
+                {
+                  "type": "apply_status",
+                  "target": "target",
+                  "statusId": "status:burning",
+                  "durationTurns": 2,
+                  "stacks": 1,
+                  "sourceTarget": "attacker"
+                }
+              ]
+            }
+          ]
+        },
+        "onPhaseEnter": {
+          "mutatedTiles": [
+            { "pos": { "x": -1, "y": 0 }, "newTile": "hazard" }
+          ],
+          "addedTelegraphs": [
+            {
+              "label": "Wybuch Kuźni",
+              "tileOffsets": [
+                { "x": 0, "y": 0 },
+                { "x": -1, "y": 0 },
+                { "x": 1, "y": 0 },
+                { "x": 0, "y": -1 },
+                { "x": 0, "y": 1 }
+              ],
+              "damageMin": 12,
+              "damageMax": 18,
+              "damageType": "fire",
+              "delayTurns": 1,
+              "statusId": "status:burning",
+              "statusDuration": 2,
+              "statusStacks": 1
+            }
+          ],
+          "narrativeLog": "Pancerz Kolosa rozpala się do czerwoności — jego ciosy podpalają!"
+        }
+      },
+      {
+        "phaseIndex": 2,
+        "title": "Stopiona Kuźnia",
+        "triggerHpRatioLte": 0.3,
+        "aiBehaviorId": "ai:melee_charger",
+        "statBonuses": { "armorRating": 5, "movementPoints": 1 },
+        "damageMultiplier": 1.4,
+        "unlockedAbilityIds": ["ability:whirlwind"],
+        "phaseHooks": {
+          "onAfterHit": [
+            {
+              "effects": [
+                {
+                  "type": "apply_status",
+                  "target": "target",
+                  "statusId": "status:burning",
+                  "durationTurns": 2,
+                  "stacks": 1,
+                  "sourceTarget": "attacker"
+                },
+                {
+                  "type": "apply_status",
+                  "target": "target",
+                  "statusId": "status:sundered",
+                  "durationTurns": 2,
+                  "stacks": 1,
+                  "sourceTarget": "attacker"
+                }
+              ]
+            }
+          ]
+        },
+        "onPhaseEnter": {
+          "cleanseNegativeStatuses": true,
+          "summonedEnemies": [
+            { "enemyId": "enemy:rust_hound", "pos": { "x": 0, "y": 1 } }
+          ],
+          "narrativeLog": "Rdzeń Kolosa wybucha! Przywołuje Rdzawego Ogara i kruszy pancerze!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss:archivist_wyrm",
+    "name": "Żmij Archiwista",
+    "description": "Smok utkany z zakazanych ksiąg; łączy ostrzał arkanów, alchemiczne wybuchy i skoki cienia.",
+    "textureKey": "boss_archivist_wyrm",
+    "weaponProfileId": "eweapon:wyrm_scrolls",
+    "weaponLabel": "Zwoje Zakazanych Arkanów",
+    "visual": {
+      "shape": "boss",
+      "primaryColor": 4988309,
+      "accentColor": 15235577,
+      "character": {
+        "bodyStyle": "boss_wyrm",
+        "headgear": "dragon_horns",
+        "weaponArchetype": "wyrm_scrolls",
+        "secondaryColor": 16708551,
+        "weaponColor": 16436245,
+        "eyeColor": 15772668,
+        "isBoss": true
+      }
+    },
+    "baseStats": { "speed": 10, "reflex": 11, "strength": 8, "agility": 10, "intelligence": 15 },
+    "baseHp": 120,
+    "baseArmor": 5,
+    "baseEvasion": 0.1,
+    "attackCategory": "magic",
+    "damageType": "arcane",
+    "attackRange": 5,
+    "requiresLos": true,
+    "baseAccuracy": 0.95,
+    "optimalRange": 4,
+    "rangeFalloffPerTile": 0.04,
+    "damageMin": 9,
+    "damageMax": 14,
+    "aiBehaviorId": "ai:ranged_kiter",
+    "abilityIds": ["ability:arcane_lance", "ability:runic_ward"],
+    "xpReward": 150,
+    "scoreValue": 115,
+    "domainAffinities": ["domain:arcana", "domain:alchemy"],
+    "domainAffinity": { "domain:arcana": 24, "domain:alchemy": 18 },
+    "threatCost": 12,
+    "minDifficulty": 1,
+    "lootTable": [],
+    "essenceMin": 24,
+    "essenceMax": 36,
+    "clearsMinionsOnDeath": true,
+    "guaranteedDomainPoints": { "domain:arcana": 22, "domain:alchemy": 16 },
+    "guaranteedLoot": [
+      { "itemId": "item:ancient_page", "quantity": 1 },
+      { "itemId": "item:alchemical_catalyst", "quantity": 2 }
+    ],
+    "bossScoreValue": 200,
+    "phases": [
+      {
+        "phaseIndex": 0,
+        "title": "Strażnik Pierwszego Zwoju",
+        "aiBehaviorId": "ai:ranged_kiter",
+        "onPhaseEnter": {
+          "narrativeLog": "Żmij Archiwista rozwija pergaminowe skrzydła."
+        }
+      },
+      {
+        "phaseIndex": 1,
+        "title": "Atramentowa Burza",
+        "triggerHpRatioLte": 0.65,
+        "aiBehaviorId": "ai:zone_controller",
+        "unlockedAbilityIds": ["ability:runic_burst", "ability:volatile_flask"],
+        "onPhaseEnter": {
+          "cleanseNegativeStatuses": true,
+          "summonedEnemies": [
+            { "enemyId": "enemy:ink_acolyte", "pos": { "x": -1, "y": 0 } }
+          ],
+          "addedTelegraphs": [
+            {
+              "label": "Kaskada Atramentu",
+              "tileOffsets": [
+                { "x": 0, "y": 0 },
+                { "x": -1, "y": 0 },
+                { "x": 1, "y": 0 },
+                { "x": 0, "y": -1 },
+                { "x": 0, "y": 1 }
+              ],
+              "damageMin": 11,
+              "damageMax": 16,
+              "damageType": "arcane",
+              "delayTurns": 1,
+              "statusId": "status:sundered",
+              "statusDuration": 2,
+              "statusStacks": 1
+            }
+          ],
+          "narrativeLog": "Archiwista przywołuje Akolitę Atramentu i wyznacza Kaskadę Atramentu!"
+        }
+      },
+      {
+        "phaseIndex": 2,
+        "title": "Rozdarty Epilog",
+        "triggerHpRatioLte": 0.3,
+        "aiBehaviorId": "ai:ambush_flanker",
+        "statBonuses": { "movementPoints": 2, "evasionChance": 0.1 },
+        "damageMultiplier": 1.35,
+        "unlockedAbilityIds": ["ability:shadow_step", "ability:runic_burst"],
+        "onPhaseEnter": {
+          "appliedSelfStatuses": [
+            { "statusId": "status:runic_armor", "remainingTurns": 3, "stacks": 1 }
+          ],
+          "narrativeLog": "Żmij Archiwista otacza się Runicznym Pancerzem i przechodzi do ostatniego natarcia!"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "ability:whirlwind",
+    "name": "Młyniec Ostrza",
+    "description": "Zadaje 115% premiowanych obrażeń fizycznych wszystkim wrogom wokół i nakłada Krwawienie.",
+    "iconKey": "ability_whirlwind",
+    "source": "class",
+    "apCost": 2,
+    "manaCost": 8,
+    "cooldownTurns": 3,
+    "targeting": {
+      "kind": "aoe_radius",
+      "minRange": 0,
+      "maxRange": 0,
+      "radius": 1,
+      "requiresLos": false,
+      "includeSelf": false
+    },
+    "baseAccuracy": 0.92,
+    "bypassCoverCheck": true,
+    "unavoidable": false,
+    "visual": { "shape": "diamond", "primaryColor": 14427686, "glyph": "W" },
+    "vfx": { "kind": "aoe_burst", "color": 14427686, "secondaryColor": 16708338 },
+    "tags": ["class", "melee", "aoe"],
+    "damageFormula": {
+      "kind": "bin",
+      "op": "*",
+      "left": {
+        "kind": "bin",
+        "op": "+",
+        "left": 10,
+        "right": {
+          "kind": "bin",
+          "op": "*",
+          "left": { "kind": "var", "path": "caster.derived.meleeAttackBonus" },
+          "right": 1.5
+        }
+      },
+      "right": 1.15
+    },
+    "damageType": "physical",
+    "appliedStatuses": [
+      { "statusId": "status:bleeding", "durationTurns": 2, "stacks": 1, "target": "target" }
+    ],
+    "domainAffinity": { "domain:warfare": 6 },
+    "telemetryScore": 10
+  },
+  {
+    "id": "ability:shadow_step",
+    "name": "Krok Cienia",
+    "description": "Natychmiastowy przeskok na wolne pole w zasięgu 4 i zyskanie Przyspieszenia (1 tura).",
+    "iconKey": "ability_shadow_step",
+    "source": "class",
+    "apCost": 1,
+    "manaCost": 6,
+    "cooldownTurns": 3,
+    "targeting": {
+      "kind": "single_tile",
+      "minRange": 1,
+      "maxRange": 4,
+      "requiresLos": false,
+      "requireEmpty": true,
+      "requireWalkable": true
+    },
+    "bypassCoverCheck": true,
+    "unavoidable": true,
+    "visual": { "shape": "diamond", "primaryColor": 3359061, "glyph": "S" },
+    "vfx": { "kind": "shadow_blink", "color": 6514417, "secondaryColor": 1976635 },
+    "tags": ["class", "mobility"],
+    "domainAffinity": { "domain:forestry": 4, "domain:warfare": 3 },
+    "telemetryScore": 8,
+    "customHandlerId": "ability:shadow_step"
+  },
+  {
+    "id": "ability:runic_burst",
+    "name": "Runiczny Wybuch",
+    "description": "Szeroki stożek energii arkanów zadający obrażenia i rozbijający pancerz wrogów.",
+    "iconKey": "ability_runic_burst",
+    "source": "class",
+    "apCost": 1,
+    "manaCost": 10,
+    "cooldownTurns": 2,
+    "targeting": { "kind": "cone", "range": 2, "spread": "wide" },
+    "baseAccuracy": 0.92,
+    "bypassCoverCheck": true,
+    "unavoidable": false,
+    "visual": { "shape": "hex", "primaryColor": 9133302, "glyph": "B" },
+    "vfx": { "kind": "cone", "color": 9133302, "secondaryColor": 12891645 },
+    "tags": ["class", "magic", "cone"],
+    "damageFormula": {
+      "kind": "bin",
+      "op": "+",
+      "left": 8,
+      "right": {
+        "kind": "bin",
+        "op": "*",
+        "left": { "kind": "var", "path": "caster.derived.spellPower" },
+        "right": 1.1
+      }
+    },
+    "damageType": "arcane",
+    "appliedStatuses": [
+      { "statusId": "status:sundered", "durationTurns": 2, "stacks": 1, "target": "target" }
+    ],
+    "domainAffinity": { "domain:metallurgy": 4, "domain:arcana": 5 },
+    "telemetryScore": 10
+  },
+  {
+    "id": "ability:arcane_lance",
+    "name": "Lanca Arkanów",
+    "description": "Przebija linię do 4 pól (zatrzymuje się na pełnej osłonie, przelatuje nad półosłoną).",
+    "iconKey": "ability_arcane_lance",
+    "source": "class",
+    "apCost": 1,
+    "manaCost": 9,
+    "cooldownTurns": 2,
+    "targeting": { "kind": "line", "range": 4, "stopAtWall": true },
+    "baseAccuracy": 0.93,
+    "optimalRange": 3,
+    "rangeFalloffPerTile": 0.05,
+    "ignoresHalfCover": true,
+    "unavoidable": false,
+    "visual": { "shape": "diamond", "primaryColor": 8141549, "glyph": "L" },
+    "vfx": { "kind": "beam", "color": 8141549, "secondaryColor": 15324671 },
+    "tags": ["class", "magic", "line"],
+    "damageFormula": {
+      "kind": "bin",
+      "op": "+",
+      "left": 10,
+      "right": {
+        "kind": "bin",
+        "op": "*",
+        "left": { "kind": "var", "path": "caster.derived.spellPower" },
+        "right": 1.25
+      }
+    },
+    "damageType": "arcane",
+    "domainAffinity": { "domain:arcana": 7 },
+    "telemetryScore": 10
+  },
+  {
+    "id": "ability:spore_cloud",
+    "name": "Chmura Zarodników",
+    "description": "Obszarowe zarodniki w zasięgu 3 (wymaga widoczności punktu rzutu), zadają obrażenia i nakładają 2× Zatrucie.",
+    "iconKey": "ability_spore_cloud",
+    "source": "domain",
+    "domainId": "domain:biology",
+    "apCost": 1,
+    "manaCost": 8,
+    "cooldownTurns": 3,
+    "targeting": {
+      "kind": "aoe_radius",
+      "minRange": 1,
+      "maxRange": 3,
+      "radius": 1,
+      "requiresLos": true,
+      "includeSelf": false
+    },
+    "bypassCoverCheck": true,
+    "unavoidable": true,
+    "visual": { "shape": "circle", "primaryColor": 4170573, "glyph": "Z" },
+    "vfx": { "kind": "aoe_burst", "color": 4170573, "secondaryColor": 10741301 },
+    "tags": ["domain", "biology", "poison"],
+    "damageFormula": {
+      "kind": "bin",
+      "op": "+",
+      "left": 6,
+      "right": {
+        "kind": "bin",
+        "op": "*",
+        "left": { "kind": "var", "path": "caster.derived.spellPower" },
+        "right": 0.8
+      }
+    },
+    "damageType": "poison",
+    "appliedStatuses": [
+      { "statusId": "status:poisoned", "durationTurns": 3, "stacks": 2, "target": "target" }
+    ],
+    "domainAffinity": { "domain:biology": 8 },
+    "telemetryScore": 12
+  },
+  {
+    "id": "ability:molten_strike",
+    "name": "Roztopione Uderzenie",
+    "description": "Cios ognia skalujący się z siłą i pancerzem; nakłada Podpalenie oraz Rozbity Pancerz.",
+    "iconKey": "ability_molten_strike",
+    "source": "domain",
+    "domainId": "domain:metallurgy",
+    "apCost": 1,
+    "manaCost": 7,
+    "cooldownTurns": 2,
+    "targeting": { "kind": "single_enemy", "minRange": 1, "maxRange": 1, "requiresLos": false },
+    "baseAccuracy": 0.94,
+    "bypassCoverCheck": true,
+    "unavoidable": false,
+    "visual": { "shape": "square", "primaryColor": 15357964, "glyph": "M" },
+    "vfx": { "kind": "melee_strike", "color": 15357964, "secondaryColor": 16638023 },
+    "tags": ["domain", "metallurgy", "fire"],
+    "damageFormula": {
+      "kind": "bin",
+      "op": "+",
+      "left": {
+        "kind": "bin",
+        "op": "+",
+        "left": 10,
+        "right": { "kind": "var", "path": "caster.derived.meleeAttackBonus" }
+      },
+      "right": { "kind": "var", "path": "caster.derived.armorRating" }
+    },
+    "damageType": "fire",
+    "appliedStatuses": [
+      { "statusId": "status:burning", "durationTurns": 2, "target": "target" },
+      { "statusId": "status:sundered", "durationTurns": 2, "target": "target" }
+    ],
+    "domainAffinity": { "domain:metallurgy": 8 },
+    "telemetryScore": 12
+  },
+  {
+    "id": "ability:entangling_roots",
+    "name": "Pętające Korzenie",
+    "description": "Korzenie wyrastające spod ziemi (ignorują półosłony) ranią i unieruchamiają wroga na 2 tury.",
+    "iconKey": "ability_entangling_roots",
+    "source": "domain",
+    "domainId": "domain:forestry",
+    "apCost": 1,
+    "manaCost": 7,
+    "cooldownTurns": 3,
+    "targeting": { "kind": "single_enemy", "minRange": 1, "maxRange": 4, "requiresLos": true },
+    "baseAccuracy": 0.92,
+    "ignoresHalfCover": true,
+    "optimalRange": 3,
+    "rangeFalloffPerTile": 0.05,
+    "unavoidable": false,
+    "visual": { "shape": "tree", "primaryColor": 2976335, "glyph": "K" },
+    "vfx": { "kind": "ground_snare", "color": 2976335, "secondaryColor": 8843180 },
+    "tags": ["domain", "forestry", "control"],
+    "damageFormula": {
+      "kind": "bin",
+      "op": "+",
+      "left": 6,
+      "right": {
+        "kind": "bin",
+        "op": "*",
+        "left": { "kind": "var", "path": "caster.derived.spellPower" },
+        "right": 0.7
+      }
+    },
+    "damageType": "nature",
+    "appliedStatuses": [
+      { "statusId": "status:rooted", "durationTurns": 2, "target": "target" }
+    ],
+    "domainAffinity": { "domain:forestry": 8 },
+    "telemetryScore": 12
+  },
+  {
+    "id": "ability:runic_ward",
+    "name": "Runiczna Bariera",
+    "description": "Otacza bohatera Pancerzem Runicznym na 3 tury i przywraca 10 PŻ.",
+    "iconKey": "ability_runic_ward",
+    "source": "domain",
+    "domainId": "domain:arcana",
+    "apCost": 1,
+    "manaCost": 10,
+    "cooldownTurns": 3,
+    "targeting": { "kind": "self" },
+    "unavoidable": true,
+    "visual": { "shape": "hex", "primaryColor": 8072383, "glyph": "A" },
+    "vfx": { "kind": "self_aura", "color": 8072383, "secondaryColor": 12891645 },
+    "tags": ["domain", "arcana", "defense"],
+    "healFormula": 10,
+    "appliedStatuses": [
+      { "statusId": "status:runic_armor", "durationTurns": 3, "target": "self" }
+    ],
+    "domainAffinity": { "domain:arcana": 8 },
+    "telemetryScore": 10
+  },
+  {
+    "id": "ability:battle_focus",
+    "name": "Skupienie Bitewne",
+    "description": "Darmowa akcja (0 AP): +1 AP, zdjęcie 1 debuffa i Przyspieszenie na 1 turę.",
+    "iconKey": "ability_battle_focus",
+    "source": "domain",
+    "domainId": "domain:warfare",
+    "apCost": 0,
+    "manaCost": 6,
+    "cooldownTurns": 4,
+    "targeting": { "kind": "self" },
+    "unavoidable": true,
+    "visual": { "shape": "diamond", "primaryColor": 12653087, "glyph": "F" },
+    "vfx": { "kind": "self_aura", "color": 12653087, "secondaryColor": 16498468 },
+    "tags": ["domain", "warfare", "buff"],
+    "grantAp": 1,
+    "dispelPolarity": "debuff",
+    "dispelMaxCount": 1,
+    "appliedStatuses": [
+      { "statusId": "status:haste", "durationTurns": 1, "target": "self" }
+    ],
+    "domainAffinity": { "domain:warfare": 8 },
+    "telemetryScore": 10
+  },
+  {
+    "id": "ability:volatile_flask",
+    "name": "Lotna Fiolka",
+    "description": "Rzuca wybuchową miksturę w promieniu 1 pola (zasięg 4): obrażenia + Zatrucie + Podpalenie.",
+    "iconKey": "ability_volatile_flask",
+    "source": "domain",
+    "domainId": "domain:alchemy",
+    "apCost": 1,
+    "manaCost": 6,
+    "cooldownTurns": 3,
+    "targeting": {
+      "kind": "aoe_radius",
+      "minRange": 1,
+      "maxRange": 4,
+      "radius": 1,
+      "requiresLos": true,
+      "includeSelf": false
+    },
+    "bypassCoverCheck": true,
+    "unavoidable": true,
+    "visual": { "shape": "vat", "primaryColor": 13934615, "glyph": "V" },
+    "vfx": { "kind": "projectile", "color": 13934615, "secondaryColor": 16347926 },
+    "tags": ["domain", "alchemy", "aoe"],
+    "damageFormula": {
+      "kind": "bin",
+      "op": "+",
+      "left": 8,
+      "right": {
+        "kind": "bin",
+        "op": "*",
+        "left": { "kind": "var", "path": "caster.derived.spellPower" },
+        "right": 0.9
+      }
+    },
+    "damageType": "fire",
+    "appliedStatuses": [
+      { "statusId": "status:poisoned", "durationTurns": 2, "stacks": 1, "target": "target" },
+      { "statusId": "status:burning", "durationTurns": 1, "target": "target" }
+    ],
+    "domainAffinity": { "domain:alchemy": 8 },
+    "telemetryScore": 12
+  },
+  {
+    "id": "ability:blight_mend",
+    "name": "Uzdrowienie Zarodników",
+    "description": "Zamyka rany wskazanego sojusznika lub samego siebie (+12 PŻ) oraz zdejmuje 1 efekt osłabienia.",
+    "iconKey": "ability_blight_mend",
+    "source": "domain",
+    "domainId": "domain:biology",
+    "apCost": 1,
+    "manaCost": 6,
+    "cooldownTurns": 2,
+    "targeting": {
+      "kind": "single_tile",
+      "minRange": 0,
+      "maxRange": 4,
+      "requiresLos": true,
+      "requireEmpty": false,
+      "requireWalkable": false
+    },
+    "bypassCoverCheck": true,
+    "unavoidable": true,
+    "visual": { "shape": "circle", "primaryColor": 1483594, "glyph": "+" },
+    "vfx": { "kind": "heal_pulse", "color": 1483594, "secondaryColor": 8843180 },
+    "tags": ["domain", "biology", "heal", "support"],
+    "healFormula": {
+      "kind": "bin",
+      "op": "+",
+      "left": 12,
+      "right": {
+        "kind": "call1",
+        "fn": "floor",
+        "arg": {
+          "kind": "bin",
+          "op": "*",
+          "left": { "kind": "var", "path": "caster.derived.spellPower" },
+          "right": 0.4
+        }
+      }
+    },
+    "dispelPolarity": "debuff",
+    "dispelMaxCount": 1,
+    "domainAffinity": { "domain:biology": 6 },
+    "telemetryScore": 8
+  }
+]

@@ -1,0 +1,249 @@
+[
+  {
+    "id": "class:vanguard",
+    "name": "Strażnik Żelaza",
+    "description": "Opancerzony wojownik pierwszej linii i mistrz tarczy.",
+    "iconKey": "class_vanguard",
+    "visual": {
+      "shape": "square",
+      "primaryColor": 9741240,
+      "accentColor": 16317180,
+      "glyph": "V"
+    },
+    "startingStats": {
+      "speed": 5,
+      "reflex": 6,
+      "strength": 10,
+      "agility": 6,
+      "intelligence": 4
+    },
+    "statGrowthWeights": {
+      "speed": 1,
+      "reflex": 2,
+      "strength": 4,
+      "agility": 1,
+      "intelligence": 1
+    },
+    "affinityDomains": ["domain:warfare", "domain:metallurgy"],
+    "preferredWeaponTags": ["sword", "hammer", "axe", "martial"],
+    "preferredArmorWeights": ["heavy", "medium"],
+    "prefersShield": true,
+    "startingAbilityIds": ["ability:whirlwind"],
+    "abilityMilestones": [
+      { "minLevel": 5, "abilityId": "ability:battle_focus" }
+    ],
+    "classFeatPoolIds": [
+      "feat:armored_juggernaut",
+      "feat:titan_grip",
+      "feat:heavy_momentum"
+    ],
+    "passiveName": "Żelazna Postawa",
+    "passiveDescription": "+12 maks. PŻ; udany blok zwiększa pewność defensywy i oddaje cios w logu.",
+    "tags": ["martial", "heavy", "forged"],
+    "hooks": {
+      "staticModifiers": [
+        {
+          "sourceId": "class:vanguard",
+          "target": "maxHp",
+          "op": "flat",
+          "value": 12
+        }
+      ],
+      "onTakeDamage": [
+        {
+          "when": { "kind": "flag", "name": "wasBlocked" },
+          "effects": [
+            {
+              "type": "heal_hp",
+              "target": "defender",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "class:blade_dancer",
+    "name": "Tancerz Ostrzy",
+    "description": "Zwinny szermierz i łucznik wykorzystujący płynne przełączanie 3 broni.",
+    "iconKey": "class_blade_dancer",
+    "visual": {
+      "shape": "diamond",
+      "primaryColor": 3718648,
+      "accentColor": 14742270,
+      "glyph": "D"
+    },
+    "startingStats": {
+      "speed": 8,
+      "reflex": 8,
+      "strength": 6,
+      "agility": 10,
+      "intelligence": 4
+    },
+    "statGrowthWeights": {
+      "speed": 3,
+      "reflex": 3,
+      "strength": 1,
+      "agility": 4,
+      "intelligence": 1
+    },
+    "affinityDomains": ["domain:warfare", "domain:forestry"],
+    "preferredWeaponTags": ["dagger", "bow", "sword"],
+    "preferredArmorWeights": ["light", "medium"],
+    "prefersShield": false,
+    "startingAbilityIds": ["ability:shadow_step"],
+    "abilityMilestones": [
+      { "minLevel": 5, "abilityId": "ability:battle_focus" }
+    ],
+    "classFeatPoolIds": [
+      "feat:executioner_edge",
+      "feat:weapon_mastery_flow",
+      "feat:keen_reflexes"
+    ],
+    "passiveName": "Taniec Trzech Kling",
+    "passiveDescription": "Pierwsza zmiana broni w turze daje +1 darmowego ruchu.",
+    "tags": ["mobility", "crit", "ranger", "martial"],
+    "hooks": {
+      "onWeaponSwitch": [
+        {
+          "when": { "kind": "flag", "name": "isFirstSwitchThisTurn" },
+          "effects": [
+            {
+              "type": "grant_mp",
+              "target": "hero",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "class:runesmith",
+    "name": "Runiczny Kowal",
+    "description": "Hybrydowy wojownik-zaklinacz łączący ciężki oręż z energią run.",
+    "iconKey": "class_runesmith",
+    "visual": {
+      "shape": "hex",
+      "primaryColor": 16347926,
+      "accentColor": 16707722,
+      "glyph": "R"
+    },
+    "startingStats": {
+      "speed": 5,
+      "reflex": 6,
+      "strength": 9,
+      "agility": 5,
+      "intelligence": 8
+    },
+    "statGrowthWeights": {
+      "speed": 1,
+      "reflex": 2,
+      "strength": 3,
+      "agility": 1,
+      "intelligence": 3
+    },
+    "affinityDomains": ["domain:metallurgy", "domain:arcana"],
+    "preferredWeaponTags": ["arcane", "hammer", "sword", "forged"],
+    "preferredArmorWeights": ["medium", "heavy"],
+    "prefersShield": true,
+    "startingAbilityIds": ["ability:runic_burst"],
+    "abilityMilestones": [
+      { "minLevel": 5, "abilityId": "ability:runic_ward" }
+    ],
+    "classFeatPoolIds": [
+      "feat:ore_prospector",
+      "feat:arcane_conduit",
+      "feat:heavy_momentum"
+    ],
+    "passiveName": "Żar Kuźni",
+    "passiveDescription": "+6 maks. PŻ; trafienie bronią odnawia 2 Many.",
+    "tags": ["forged", "arcane", "hybrid"],
+    "hooks": {
+      "staticModifiers": [
+        {
+          "sourceId": "class:runesmith",
+          "target": "maxHp",
+          "op": "flat",
+          "value": 6
+        }
+      ],
+      "onAfterHit": [
+        {
+          "when": {
+            "kind": "eq_enum",
+            "field": "attackCategory",
+            "value": ["melee", "ranged", "magic"]
+          },
+          "effects": [
+            {
+              "type": "restore_mana",
+              "target": "attacker",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "class:dream_arcanist",
+    "name": "Tkacz Snu",
+    "description": "Mistrz magii, kosturów i alchemii snów operujący dużymi zasobami Many.",
+    "iconKey": "class_dream_arcanist",
+    "visual": {
+      "shape": "circle",
+      "primaryColor": 8072383,
+      "accentColor": 15324671,
+      "glyph": "A"
+    },
+    "startingStats": {
+      "speed": 6,
+      "reflex": 7,
+      "strength": 4,
+      "agility": 6,
+      "intelligence": 11
+    },
+    "statGrowthWeights": {
+      "speed": 2,
+      "reflex": 2,
+      "strength": 1,
+      "agility": 1,
+      "intelligence": 4
+    },
+    "affinityDomains": ["domain:arcana", "domain:biology"],
+    "preferredWeaponTags": ["staff", "magic", "arcane"],
+    "preferredArmorWeights": ["robe", "light"],
+    "prefersShield": false,
+    "startingAbilityIds": ["ability:arcane_lance"],
+    "abilityMilestones": [
+      { "minLevel": 5, "abilityId": "ability:runic_ward" }
+    ],
+    "classFeatPoolIds": [
+      "feat:arcane_conduit",
+      "feat:transmuter_eye",
+      "feat:herbalist_eye"
+    ],
+    "passiveName": "Przepływ Snu",
+    "passiveDescription": "-6 maks. PŻ, +2 regeneracji Many; +10% Mocy Zaklęć przy >= 50% Many.",
+    "tags": ["magic", "arcane", "spell", "nature"],
+    "hooks": {
+      "staticModifiers": [
+        {
+          "sourceId": "class:dream_arcanist",
+          "target": "maxHp",
+          "op": "flat",
+          "value": -6
+        },
+        {
+          "sourceId": "class:dream_arcanist",
+          "target": "manaRegenPerTurn",
+          "op": "flat",
+          "value": 2
+        }
+      ],
+      "customHandlerId": "class:dream_arcanist"
+    }
+  }
+]

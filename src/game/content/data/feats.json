@@ -1,0 +1,276 @@
+[
+  {
+    "id": "feat:keen_reflexes",
+    "name": "Błyskawiczny Refleks",
+    "description": "+2 Refleksu oraz +5% szansy na trafienie krytyczne.",
+    "iconKey": "feat_keen_reflexes",
+    "source": "general",
+    "tags": ["reflex", "crit", "tactics"],
+    "visual": { "shape": "diamond", "primaryColor": 16436245, "glyph": "R" },
+    "hooks": {
+      "staticModifiers": [
+        { "sourceId": "feat:keen_reflexes", "target": "reflex", "op": "flat", "value": 2 },
+        { "sourceId": "feat:keen_reflexes", "target": "critChance", "op": "flat", "value": 0.05 }
+      ]
+    }
+  },
+  {
+    "id": "feat:weapon_mastery_flow",
+    "name": "Płynność Arsenału",
+    "description": "Przełączanie między 3 broniami zawsze kosztuje 0 AP; +5% szansy krytyka.",
+    "iconKey": "feat_weapon_mastery_flow",
+    "source": "domain",
+    "requirements": { "requiredDomainId": "domain:warfare", "minDomainLevel": 1 },
+    "tags": ["weapon_master", "tactics", "martial"],
+    "visual": { "shape": "diamond", "primaryColor": 12653087, "glyph": "W" },
+    "hooks": {
+      "flags": { "freeWeaponSwitch": true },
+      "staticModifiers": [
+        { "sourceId": "feat:weapon_mastery_flow", "target": "critChance", "op": "flat", "value": 0.05 }
+      ]
+    }
+  },
+  {
+    "id": "feat:titan_grip",
+    "name": "Chwyt Tytana",
+    "description": "Pozwala korzystać z tarczy przy broni dwuręcznej (z karą -5% szansy bloku).",
+    "iconKey": "feat_titan_grip",
+    "source": "class",
+    "requirements": { "minStats": { "strength": 12 } },
+    "tags": ["heavy", "shield", "martial"],
+    "visual": { "shape": "square", "primaryColor": 10265519, "glyph": "T" },
+    "hooks": {
+      "flags": { "allowShieldWithTwoHanded": true },
+      "modifyDerivedStats": [
+        {
+          "when": {
+            "kind": "and",
+            "conditions": [
+              { "kind": "weapon_handedness_eq", "handedness": "two_handed", "slot": "active" },
+              { "kind": "has_shield_equipped", "expected": true }
+            ]
+          },
+          "target": "blockChance",
+          "op": "flat",
+          "value": -0.05
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat:heavy_momentum",
+    "name": "Ciężki Rozpęd",
+    "description": "Zabicie wroga bronią kosztującą 2 AP przywraca 1 AP.",
+    "iconKey": "feat_heavy_momentum",
+    "source": "general",
+    "requirements": { "minLevel": 3 },
+    "tags": ["heavy", "martial", "melee"],
+    "visual": { "shape": "square", "primaryColor": 12131356, "glyph": "M" },
+    "hooks": {
+      "onKill": [
+        {
+          "when": { "kind": "weapon_ap_cost_eq", "apCost": 2 },
+          "effects": [
+            { "type": "grant_ap", "target": "killer", "amount": 1 },
+            { "type": "log_message", "text": "Ciężki Rozpęd przywraca 1 AP!", "category": "feat" }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat:herbalist_eye",
+    "name": "Oko Zielarza",
+    "description": "Zbieranie ziół daje +1 dodatkowego surowca i leczy 6 PŻ.",
+    "iconKey": "feat_herbalist_eye",
+    "source": "domain",
+    "requirements": { "requiredDomainId": "domain:biology", "minDomainLevel": 1 },
+    "tags": ["botanical", "nature", "herb"],
+    "visual": { "shape": "herb", "primaryColor": 4170573, "glyph": "H" },
+    "hooks": {
+      "onInteract": [
+        {
+          "when": {
+            "kind": "has_tag",
+            "target": "interactable",
+            "tag": ["herb", "flora"],
+            "match": "any"
+          },
+          "effects": [
+            {
+              "type": "bonus_harvest_yield",
+              "bonusQuantity": 1,
+              "domainBonusPoints": { "domain:biology": 3 }
+            },
+            { "type": "heal_hp", "target": "hero", "amount": 6 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat:ore_prospector",
+    "name": "Wzrok Poszukiwacza Rud",
+    "description": "+2 pancerza; wydobywanie rud daje +1 surowca i +2 pkt Metalurgii.",
+    "iconKey": "feat_ore_prospector",
+    "source": "domain",
+    "requirements": { "requiredDomainId": "domain:metallurgy", "minDomainLevel": 1 },
+    "tags": ["forged", "ore", "shield"],
+    "visual": { "shape": "ore", "primaryColor": 9279918, "glyph": "O" },
+    "hooks": {
+      "staticModifiers": [
+        { "sourceId": "feat:ore_prospector", "target": "armorRating", "op": "flat", "value": 2 }
+      ],
+      "onInteract": [
+        {
+          "when": { "kind": "has_tag", "target": "interactable", "tag": "ore" },
+          "effects": [
+            {
+              "type": "bonus_harvest_yield",
+              "bonusQuantity": 1,
+              "domainBonusPoints": { "domain:metallurgy": 2 }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat:woodsman_stride",
+    "name": "Krok Leśnika",
+    "description": "+1 ruchu na 1 AP; ścinanie drzew daje +1 dodatkowego drewna.",
+    "iconKey": "feat_woodsman_stride",
+    "source": "domain",
+    "requirements": { "requiredDomainId": "domain:forestry", "minDomainLevel": 1 },
+    "tags": ["mobility", "ranger", "tree"],
+    "visual": { "shape": "tree", "primaryColor": 2976335, "glyph": "L" },
+    "hooks": {
+      "staticModifiers": [
+        { "sourceId": "feat:woodsman_stride", "target": "movementPoints", "op": "flat", "value": 1 }
+      ],
+      "onInteract": [
+        {
+          "when": { "kind": "has_tag", "target": "interactable", "tag": "tree" },
+          "effects": [
+            {
+              "type": "bonus_harvest_yield",
+              "bonusQuantity": 1,
+              "domainBonusPoints": { "domain:forestry": 2 }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat:arcane_conduit",
+    "name": "Przekaźnik Arkanów",
+    "description": "+10 maks. Many, +1 regeneracji Many na turę i +12% obrażeń arkanów.",
+    "iconKey": "feat_arcane_conduit",
+    "source": "domain",
+    "requirements": { "requiredDomainId": "domain:arcana", "minDomainLevel": 1 },
+    "tags": ["arcane", "spell", "mana"],
+    "visual": { "shape": "hex", "primaryColor": 8072383, "glyph": "A" },
+    "hooks": {
+      "staticModifiers": [
+        { "sourceId": "feat:arcane_conduit", "target": "maxMana", "op": "flat", "value": 10 },
+        { "sourceId": "feat:arcane_conduit", "target": "manaRegenPerTurn", "op": "flat", "value": 1 }
+      ],
+      "onCalculateDamage": [
+        {
+          "when": { "kind": "eq_enum", "field": "damageType", "value": "arcane" },
+          "mutateDraft": [
+            { "field": "multiplier", "op": "mul", "value": 1.12 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat:transmuter_eye",
+    "name": "Oko Transmutera",
+    "description": "+1 Intelektu, +2 Mocy Zaklęć oraz dodatkowy zysk i +6 Many z kotłów alchemicznych.",
+    "iconKey": "feat_transmuter_eye",
+    "source": "domain",
+    "requirements": { "requiredDomainId": "domain:alchemy", "minDomainLevel": 1 },
+    "tags": ["elixir", "transmute", "scroll"],
+    "visual": { "shape": "vat", "primaryColor": 13934615, "glyph": "T" },
+    "hooks": {
+      "staticModifiers": [
+        { "sourceId": "feat:transmuter_eye", "target": "intelligence", "op": "flat", "value": 1 },
+        { "sourceId": "feat:transmuter_eye", "target": "spellPower", "op": "flat", "value": 2 }
+      ],
+      "onInteract": [
+        {
+          "when": { "kind": "has_tag", "target": "interactable", "tag": "vat" },
+          "effects": [
+            {
+              "type": "bonus_harvest_yield",
+              "bonusQuantity": 1,
+              "domainBonusPoints": { "domain:alchemy": 3 }
+            },
+            { "type": "restore_mana", "target": "hero", "amount": 6 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat:armored_juggernaut",
+    "name": "Opancerzony Kolos",
+    "description": "Ignoruje karę do ruchu z ciężkiej zbroi i zwiększa pancerz o 15%.",
+    "iconKey": "feat_armored_juggernaut",
+    "source": "class",
+    "requirements": {
+      "requiredClassIds": ["class:vanguard"],
+      "minStats": { "strength": 10 }
+    },
+    "tags": ["heavy", "defense"],
+    "visual": { "shape": "square", "primaryColor": 6583435, "glyph": "J" },
+    "hooks": {
+      "flags": { "ignoreHeavyArmorMovementPenalty": true },
+      "staticModifiers": [
+        { "sourceId": "feat:armored_juggernaut", "target": "armorRating", "op": "percent", "value": 0.15 }
+      ]
+    }
+  },
+  {
+    "id": "feat:executioner_edge",
+    "name": "Ostrze Kata",
+    "description": "+25% obrażeń przeciw celom poniżej 40% PŻ lub objętym Krwawieniem / Zatruciem.",
+    "iconKey": "feat_executioner_edge",
+    "source": "class",
+    "requirements": {
+      "requiredClassIds": ["class:blade_dancer"],
+      "minStats": { "agility": 10 }
+    },
+    "tags": ["crit", "poison", "bleed"],
+    "visual": { "shape": "diamond", "primaryColor": 12456508, "glyph": "E" },
+    "hooks": {
+      "onCalculateDamage": [
+        {
+          "when": {
+            "kind": "or",
+            "conditions": [
+              {
+                "kind": "compare",
+                "left": { "kind": "var", "path": "target.hpRatio" },
+                "op": "lte",
+                "right": 0.4
+              },
+              {
+                "kind": "has_status",
+                "target": "target",
+                "statusId": ["status:bleeding", "status:poisoned"],
+                "match": "any"
+              }
+            ]
+          },
+          "mutateDraft": [
+            { "field": "multiplier", "op": "mul", "value": 1.25 }
+          ]
+        }
+      ]
+    }
+  }
+]

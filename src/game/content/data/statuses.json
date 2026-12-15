@@ -1,0 +1,206 @@
+[
+  {
+    "id": "status:bleeding",
+    "name": "Krwawienie",
+    "description": "Zadaje 3 obrażenia nieblokowane przez pancerz na początku tury za każdy ładunek.",
+    "iconKey": "status_bleeding",
+    "color": "#ef4444",
+    "polarity": "debuff",
+    "stackPolicy": "stack_intensity",
+    "maxStacks": 5,
+    "tickTiming": "turn_start",
+    "decrementTiming": "turn_end",
+    "visual": { "shape": "diamond", "primaryColor": 15680580, "glyph": "B" },
+    "onTickEffects": [
+      {
+        "type": "deal_damage",
+        "target": "actor",
+        "amount": {
+          "kind": "bin",
+          "op": "*",
+          "left": 3,
+          "right": { "kind": "var", "path": "stacks" }
+        },
+        "damageType": "true",
+        "ignoreArmor": true
+      }
+    ]
+  },
+  {
+    "id": "status:poisoned",
+    "name": "Zatrucie",
+    "description": "Zadaje 2 obrażenia od trucizny na koniec tury i obniża unik o 3% za ładunek.",
+    "iconKey": "status_poisoned",
+    "color": "#22c55e",
+    "polarity": "debuff",
+    "stackPolicy": "stack_intensity",
+    "maxStacks": 5,
+    "tickTiming": "turn_end",
+    "decrementTiming": "turn_end",
+    "visual": { "shape": "diamond", "primaryColor": 2278750, "glyph": "P" },
+    "hooks": {
+      "modifyDerivedStats": [
+        {
+          "target": "evasionChance",
+          "op": "flat",
+          "value": -0.03,
+          "scaleByStacks": true
+        }
+      ]
+    },
+    "onTickEffects": [
+      {
+        "type": "deal_damage",
+        "target": "actor",
+        "amount": {
+          "kind": "bin",
+          "op": "*",
+          "left": 2,
+          "right": { "kind": "var", "path": "stacks" }
+        },
+        "damageType": "true",
+        "ignoreArmor": true
+      }
+    ]
+  },
+  {
+    "id": "status:burning",
+    "name": "Podpalenie",
+    "description": "Zadaje 5 obrażeń na początku tury i obniża pancerz o 10%.",
+    "iconKey": "status_burning",
+    "color": "#f97316",
+    "polarity": "debuff",
+    "stackPolicy": "stack_duration",
+    "maxStacks": 1,
+    "tickTiming": "turn_start",
+    "decrementTiming": "turn_end",
+    "visual": { "shape": "diamond", "primaryColor": 16347926, "glyph": "F" },
+    "hooks": {
+      "staticModifiers": [
+        {
+          "sourceId": "status:burning",
+          "target": "armorRating",
+          "op": "percent",
+          "value": -0.1
+        }
+      ]
+    },
+    "onTickEffects": [
+      {
+        "type": "deal_damage",
+        "target": "actor",
+        "amount": 5,
+        "damageType": "true",
+        "ignoreArmor": true
+      }
+    ]
+  },
+  {
+    "id": "status:haste",
+    "name": "Przyspieszenie",
+    "description": "+2 ruchu na 1 AP, +1 AP na turę i +8% szansy uniku.",
+    "iconKey": "status_haste",
+    "color": "#38bdf8",
+    "polarity": "buff",
+    "stackPolicy": "refresh",
+    "maxStacks": 1,
+    "tickTiming": "none",
+    "decrementTiming": "turn_end",
+    "visual": { "shape": "circle", "primaryColor": 3718648, "glyph": "H" },
+    "hooks": {
+      "staticModifiers": [
+        { "sourceId": "status:haste", "target": "movementPoints", "op": "flat", "value": 2 },
+        { "sourceId": "status:haste", "target": "actionPointsPerTurn", "op": "flat", "value": 1 },
+        { "sourceId": "status:haste", "target": "evasionChance", "op": "flat", "value": 0.08 }
+      ]
+    }
+  },
+  {
+    "id": "status:runic_armor",
+    "name": "Pancerz Runiczny",
+    "description": "+5 pancerza oraz -25% obrażeń od arkanów i ognia.",
+    "iconKey": "status_runic_armor",
+    "color": "#a855f7",
+    "polarity": "buff",
+    "stackPolicy": "refresh",
+    "maxStacks": 1,
+    "tickTiming": "none",
+    "decrementTiming": "turn_start",
+    "persistsBetweenArenas": false,
+    "visual": { "shape": "hex", "primaryColor": 11032055, "glyph": "R" },
+    "hooks": {
+      "staticModifiers": [
+        { "sourceId": "status:runic_armor", "target": "armorRating", "op": "flat", "value": 5 }
+      ],
+      "onTakeDamage": [
+        {
+          "when": {
+            "kind": "eq_enum",
+            "field": "damageType",
+            "value": ["arcane", "fire"]
+          },
+          "mutateDraft": [
+            { "field": "multiplier", "op": "mul", "value": 0.75 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "status:rooted",
+    "name": "Zakorzenienie",
+    "description": "Unieruchamia cel (0 ruchu) i zmniejsza unik o 15%.",
+    "iconKey": "status_rooted",
+    "color": "#15803d",
+    "polarity": "debuff",
+    "stackPolicy": "refresh",
+    "maxStacks": 1,
+    "tickTiming": "none",
+    "decrementTiming": "turn_end",
+    "visual": { "shape": "square", "primaryColor": 1409085, "glyph": "T" },
+    "hooks": {
+      "flags": { "preventsMovement": true },
+      "staticModifiers": [
+        { "sourceId": "status:rooted", "target": "movementPoints", "op": "max_cap", "value": 0 },
+        { "sourceId": "status:rooted", "target": "evasionChance", "op": "flat", "value": -0.15 }
+      ]
+    }
+  },
+  {
+    "id": "status:sundered",
+    "name": "Rozbity Pancerz",
+    "description": "Obniża pancerz o 3 za każdą niezależną instancję.",
+    "iconKey": "status_sundered",
+    "color": "#94a3b8",
+    "polarity": "debuff",
+    "stackPolicy": "independent",
+    "maxStacks": 3,
+    "tickTiming": "none",
+    "decrementTiming": "turn_end",
+    "visual": { "shape": "square", "primaryColor": 9741240, "glyph": "S" },
+    "hooks": {
+      "staticModifiers": [
+        { "sourceId": "status:sundered", "target": "armorRating", "op": "flat", "value": -3 }
+      ]
+    }
+  },
+  {
+    "id": "status:stunned",
+    "name": "Ogłuszenie",
+    "description": "Cel traci wszystkie punkty akcji i nie może wykonać ruchu ani ataku.",
+    "iconKey": "status_stunned",
+    "color": "#eab308",
+    "polarity": "debuff",
+    "stackPolicy": "refresh",
+    "maxStacks": 1,
+    "tickTiming": "none",
+    "decrementTiming": "turn_end",
+    "visual": { "shape": "diamond", "primaryColor": 15381256, "glyph": "!" },
+    "hooks": {
+      "flags": { "preventsAction": true },
+      "staticModifiers": [
+        { "sourceId": "status:stunned", "target": "actionPointsPerTurn", "op": "max_cap", "value": 0 }
+      ]
+    }
+  }
+]

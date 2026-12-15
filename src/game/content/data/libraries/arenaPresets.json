@@ -1,0 +1,122 @@
+[
+  {
+    "id": "arena_preset:forest_ambush",
+    "name": "Leśna Zasadzka",
+    "nodeType": "combat_arena",
+    "width": 12,
+    "height": 9,
+    "tiles": [
+      "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall",
+      "wall", "floor", "brush", "floor", "floor", "water", "floor", "brush", "floor", "low_cover", "floor", "wall",
+      "wall", "floor", "floor", "low_cover", "floor", "water", "floor", "floor", "brush", "floor", "floor", "wall",
+      "wall", "floor", "brush", "floor", "floor", "floor", "low_cover", "floor", "floor", "brush", "floor", "wall",
+      "wall", "floor", "floor", "floor", "low_cover", "floor", "floor", "floor", "brush", "floor", "exit_portal", "wall",
+      "wall", "floor", "brush", "floor", "floor", "floor", "low_cover", "floor", "floor", "brush", "floor", "wall",
+      "wall", "floor", "floor", "low_cover", "floor", "water", "floor", "floor", "brush", "floor", "floor", "wall",
+      "wall", "floor", "brush", "floor", "floor", "water", "floor", "brush", "floor", "low_cover", "floor", "wall",
+      "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"
+    ],
+    "heroStartPos": { "x": 1, "y": 4 },
+    "exitPortalPos": { "x": 10, "y": 4 },
+    "enemies": [
+      { "definitionKind": "enemy", "definitionId": "enemy:spore_shambler", "pos": { "x": 6, "y": 4 } },
+      { "definitionKind": "enemy", "definitionId": "enemy:thorn_stalker", "pos": { "x": 7, "y": 2 } },
+      { "definitionKind": "enemy", "definitionId": "enemy:ash_archer", "pos": { "x": 9, "y": 6 } }
+    ],
+    "interactables": [
+      { "interactableId": "interactable:ancient_tree", "pos": { "x": 3, "y": 1 } },
+      { "interactableId": "interactable:herb_patch", "pos": { "x": 4, "y": 7 } },
+      { "interactableId": "interactable:supply_crate", "pos": { "x": 8, "y": 5 } }
+    ]
+  },
+  {
+    "id": "arena_preset:library_courtyard",
+    "name": "Dziedziniec Archiwum",
+    "nodeType": "elite_arena",
+    "width": 13,
+    "height": 9,
+    "tiles": [
+      "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall",
+      "wall", "floor", "floor", "low_cover", "floor", "floor", "floor", "floor", "floor", "low_cover", "floor", "floor", "wall",
+      "wall", "floor", "wall", "floor", "floor", "hazard", "floor", "hazard", "floor", "floor", "wall", "floor", "wall",
+      "wall", "floor", "floor", "floor", "low_cover", "floor", "floor", "floor", "low_cover", "floor", "floor", "floor", "wall",
+      "wall", "floor", "floor", "floor", "floor", "floor", "brush", "floor", "floor", "floor", "floor", "exit_portal", "wall",
+      "wall", "floor", "floor", "floor", "low_cover", "floor", "floor", "floor", "low_cover", "floor", "floor", "floor", "wall",
+      "wall", "floor", "wall", "floor", "floor", "hazard", "floor", "hazard", "floor", "floor", "wall", "floor", "wall",
+      "wall", "floor", "floor", "low_cover", "floor", "floor", "floor", "floor", "floor", "low_cover", "floor", "floor", "wall",
+      "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"
+    ],
+    "heroStartPos": { "x": 1, "y": 4 },
+    "exitPortalPos": { "x": 11, "y": 4 },
+    "enemies": [
+      { "definitionKind": "enemy", "definitionId": "enemy:runic_sentinel", "pos": { "x": 6, "y": 3 } },
+      { "definitionKind": "enemy", "definitionId": "enemy:ink_acolyte", "pos": { "x": 9, "y": 2 } },
+      { "definitionKind": "enemy", "definitionId": "enemy:forge_pyromancer", "pos": { "x": 9, "y": 6 } }
+    ],
+    "interactables": [
+      { "interactableId": "interactable:runic_shrine", "pos": { "x": 6, "y": 1 } },
+      { "interactableId": "interactable:alchemy_vat", "pos": { "x": 6, "y": 7 } },
+      { "interactableId": "interactable:supply_crate", "pos": { "x": 3, "y": 5 } }
+    ]
+  },
+  {
+    "id": "arena_preset:mossy_grove",
+    "name": "Mszysta Polana Zasobów",
+    "nodeType": "resource_grove",
+    "width": 11,
+    "height": 8,
+    "tiles": [
+      "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall",
+      "wall", "floor", "brush", "floor", "water", "water", "floor", "brush", "floor", "floor", "wall",
+      "wall", "floor", "floor", "brush", "floor", "floor", "floor", "low_cover", "floor", "brush", "wall",
+      "wall", "floor", "floor", "floor", "low_cover", "floor", "brush", "floor", "floor", "floor", "wall",
+      "wall", "floor", "brush", "floor", "floor", "floor", "floor", "floor", "brush", "exit_portal", "wall",
+      "wall", "floor", "floor", "low_cover", "floor", "brush", "floor", "water", "floor", "floor", "wall",
+      "wall", "floor", "brush", "floor", "floor", "floor", "brush", "water", "floor", "floor", "wall",
+      "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"
+    ],
+    "heroStartPos": { "x": 1, "y": 3 },
+    "exitPortalPos": { "x": 9, "y": 4 },
+    "enemies": [
+      { "definitionKind": "enemy", "definitionId": "enemy:spore_shambler", "pos": { "x": 6, "y": 4 } },
+      { "definitionKind": "enemy", "definitionId": "enemy:bog_herbalist", "pos": { "x": 8, "y": 2 } }
+    ],
+    "interactables": [
+      { "interactableId": "interactable:ancient_tree", "pos": { "x": 3, "y": 1 } },
+      { "interactableId": "interactable:herb_patch", "pos": { "x": 4, "y": 6 } },
+      { "interactableId": "interactable:herb_patch", "pos": { "x": 7, "y": 3 } },
+      { "interactableId": "interactable:iron_vein", "pos": { "x": 6, "y": 1 } }
+    ]
+  },
+  {
+    "id": "arena_preset:boss_sanctum",
+    "name": "Sanktuarium Ksiąg",
+    "nodeType": "boss_arena",
+    "width": 14,
+    "height": 10,
+    "tiles": [
+      "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall",
+      "wall", "floor", "floor", "floor", "low_cover", "floor", "floor", "hazard", "floor", "floor", "low_cover", "floor", "floor", "wall",
+      "wall", "floor", "wall", "floor", "floor", "brush", "floor", "floor", "floor", "floor", "floor", "wall", "floor", "wall",
+      "wall", "floor", "floor", "floor", "low_cover", "floor", "floor", "low_cover", "floor", "brush", "floor", "floor", "floor", "wall",
+      "wall", "floor", "floor", "brush", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall",
+      "wall", "floor", "floor", "floor", "floor", "low_cover", "floor", "floor", "floor", "floor", "floor", "floor", "exit_portal", "wall",
+      "wall", "floor", "floor", "brush", "floor", "floor", "floor", "low_cover", "floor", "brush", "floor", "floor", "floor", "wall",
+      "wall", "floor", "wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall", "floor", "wall",
+      "wall", "floor", "floor", "floor", "low_cover", "floor", "hazard", "floor", "floor", "low_cover", "floor", "floor", "floor", "wall",
+      "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"
+    ],
+    "heroStartPos": { "x": 1, "y": 5 },
+    "exitPortalPos": { "x": 12, "y": 5 },
+    "enemies": [
+      { "definitionKind": "boss", "definitionId": "boss:archivist_wyrm", "pos": { "x": 10, "y": 5 } },
+      { "definitionKind": "enemy", "definitionId": "enemy:ink_acolyte", "pos": { "x": 9, "y": 2 } },
+      { "definitionKind": "enemy", "definitionId": "enemy:runic_sentinel", "pos": { "x": 8, "y": 7 } }
+    ],
+    "interactables": [
+      { "interactableId": "interactable:runic_shrine", "pos": { "x": 5, "y": 1 } },
+      { "interactableId": "interactable:alchemy_vat", "pos": { "x": 5, "y": 8 } },
+      { "interactableId": "interactable:supply_crate", "pos": { "x": 3, "y": 3 } }
+    ]
+  }
+]

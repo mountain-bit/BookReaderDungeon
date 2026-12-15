@@ -1,0 +1,99 @@
+[
+  {
+    "id": "upgrade:dream_pillow",
+    "name": "Poduszka Głębokiego Snu",
+    "description": "Zwiększa liczbę książek spalanych w Rytuale Snu (+1 slot na poziom, maks. do 5 książek).",
+    "maxLevel": 3,
+    "requiredShopTier": 1,
+    "baseCost": 55,
+    "costStep": 55,
+    "effectSummaryTemplate": "Maks. slotów książek w Rytuale: {maxDreamBookSlots}",
+    "metaBonuses": {
+      "maxDreamBookSlotsBase": 2,
+      "maxDreamBookSlotsPerLevel": 1
+    },
+    "visual": { "shape": "book", "primaryColor": 8072383, "glyph": "Sl" },
+    "tags": ["meta", "ritual"]
+  },
+  {
+    "id": "upgrade:dream_mirror",
+    "name": "Lustro Kandydatów",
+    "description": "Dodaje kolejnych kandydatów bohaterów losowanych przy wejściu w sen (+1 kandydat na poziom).",
+    "maxLevel": 3,
+    "requiredShopTier": 1,
+    "baseCost": 50,
+    "costStep": 50,
+    "effectSummaryTemplate": "Liczba kandydatów bohatera: {heroCandidateCount}",
+    "metaBonuses": {
+      "heroCandidateCountBase": 3,
+      "heroCandidateCountPerLevel": 1
+    },
+    "visual": { "shape": "diamond", "primaryColor": 3718648, "glyph": "Kn" },
+    "tags": ["meta", "hero"]
+  },
+  {
+    "id": "upgrade:lucid_journal",
+    "name": "Dziennik Świadomego Śnienia",
+    "description": "Zwiększa liczbę przerzutów kandydatów podczas Rytuału Snu (+1 reroll na poziom).",
+    "maxLevel": 3,
+    "requiredShopTier": 1,
+    "baseCost": 45,
+    "costStep": 45,
+    "effectSummaryTemplate": "Przerzuty kandydatów na sen: {rerollsPerDream}",
+    "metaBonuses": {
+      "rerollsPerDreamBase": 1,
+      "rerollsPerDreamPerLevel": 1
+    },
+    "visual": { "shape": "book", "primaryColor": 13934615, "glyph": "Rr" },
+    "tags": ["meta", "reroll"]
+  },
+  {
+    "id": "upgrade:ancestral_tome",
+    "name": "Rodowy Tom Przebudzenia",
+    "description": "Podnosi początkowy poziom każdego wylosowanego bohatera (+1 poziom startowy na rangę).",
+    "maxLevel": 3,
+    "requiredShopTier": 2,
+    "prerequisiteUpgrade": { "upgradeId": "upgrade:dream_pillow", "minLevel": 1 },
+    "baseCost": 95,
+    "costStep": 95,
+    "effectSummaryTemplate": "Bonus startowego poziomu bohatera: +{startingHeroBonusLevels}",
+    "metaBonuses": {
+      "startingHeroBonusLevelsBase": 0,
+      "startingHeroBonusLevelsPerLevel": 1
+    },
+    "visual": { "shape": "hex", "primaryColor": 12653087, "glyph": "Lv" },
+    "tags": ["meta", "hero", "level"]
+  },
+  {
+    "id": "upgrade:backroom_archive",
+    "name": "Zaplecze Archiwalne",
+    "description": "Powiększa pojemność magazynu książek (+6 miejsc na poziom).",
+    "maxLevel": 3,
+    "requiredShopTier": 1,
+    "baseCost": 40,
+    "costStep": 40,
+    "effectSummaryTemplate": "Pojemność magazynu książek: {maxStorageBooks}",
+    "metaBonuses": {
+      "maxStorageBooksBase": 12,
+      "maxStorageBooksPerLevel": 6
+    },
+    "visual": { "shape": "square", "primaryColor": 9584654, "glyph": "Ar" },
+    "tags": ["meta", "storage"]
+  },
+  {
+    "id": "upgrade:shop_expansion",
+    "name": "Rozbudowa Sali Księgarni",
+    "description": "Powiększa siatkę księgarni (+2 szerokości i +1 wysokości na poziom) na nowe półki i dekoracje.",
+    "maxLevel": 2,
+    "requiredShopTier": 2,
+    "baseCost": 120,
+    "costStep": 120,
+    "effectSummaryTemplate": "Rozmiar sali księgarni: {shopGridWidth}×{shopGridHeight}",
+    "bookshopBonuses": {
+      "shopGridWidthDeltaPerLevel": 2,
+      "shopGridHeightDeltaPerLevel": 1
+    },
+    "visual": { "shape": "square", "primaryColor": 16436245, "glyph": "Sa" },
+    "tags": ["meta", "grid"]
+  }
+]

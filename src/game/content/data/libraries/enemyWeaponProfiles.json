@@ -1,0 +1,179 @@
+[
+  {
+    "id": "eweapon:thorn_daggers",
+    "name": "Cierniowe Sztylety",
+    "weaponLabel": "Cierniowe Sztylety",
+    "attackCategory": "melee",
+    "damageType": "piercing",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 5,
+    "damageMax": 8,
+    "hooks": {
+      "onAfterHit": [
+        {
+          "effects": [
+            {
+              "type": "apply_status",
+              "target": "target",
+              "statusId": "status:bleeding",
+              "durationTurns": 2,
+              "stacks": 1,
+              "sourceTarget": "attacker"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eweapon:spore_club",
+    "name": "Zarodnikowa Maczuga",
+    "weaponLabel": "Zarodnikowa Maczuga",
+    "attackCategory": "melee",
+    "damageType": "poison",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 6,
+    "damageMax": 10
+  },
+  {
+    "id": "eweapon:herbal_staff",
+    "name": "Kostur z Kadzielnicą",
+    "weaponLabel": "Kostur z Kadzielnicą",
+    "attackCategory": "magic",
+    "damageType": "poison",
+    "attackRange": 4,
+    "requiresLos": true,
+    "baseAccuracy": 0.9,
+    "optimalRange": 3,
+    "rangeFalloffPerTile": 0.05,
+    "damageMin": 4,
+    "damageMax": 7
+  },
+  {
+    "id": "eweapon:steel_fangs",
+    "name": "Stalowe Kły i Szpony",
+    "weaponLabel": "Stalowe Kły i Szpony",
+    "attackCategory": "melee",
+    "damageType": "physical",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 6,
+    "damageMax": 9,
+    "hooks": {
+      "onAfterHit": [
+        {
+          "effects": [
+            {
+              "type": "apply_status",
+              "target": "target",
+              "statusId": "status:sundered",
+              "durationTurns": 2,
+              "stacks": 1,
+              "sourceTarget": "attacker"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eweapon:ash_longbow",
+    "name": "Popielny Łuk Długi",
+    "weaponLabel": "Popielny Łuk Długi",
+    "attackCategory": "ranged",
+    "damageType": "piercing",
+    "attackRange": 5,
+    "requiresLos": true,
+    "baseAccuracy": 0.94,
+    "optimalRange": 4,
+    "rangeFalloffPerTile": 0.04,
+    "ignoresHalfCover": true,
+    "damageMin": 5,
+    "damageMax": 9
+  },
+  {
+    "id": "eweapon:arcane_wand",
+    "name": "Grymuar i Różdżka Arkanów",
+    "weaponLabel": "Grymuar i Różdżka Arkanów",
+    "attackCategory": "magic",
+    "damageType": "arcane",
+    "attackRange": 4,
+    "requiresLos": true,
+    "baseAccuracy": 0.92,
+    "optimalRange": 3.5,
+    "rangeFalloffPerTile": 0.05,
+    "damageMin": 6,
+    "damageMax": 9
+  },
+  {
+    "id": "eweapon:runic_blade_shield",
+    "name": "Runiczny Miecz i Tarcza",
+    "weaponLabel": "Runiczny Miecz i Tarcza",
+    "attackCategory": "melee",
+    "damageType": "physical",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 8,
+    "damageMax": 12
+  },
+  {
+    "id": "eweapon:forge_vials",
+    "name": "Ogniste Fiolki Kuźni",
+    "weaponLabel": "Ogniste Fiolki Kuźni",
+    "attackCategory": "magic",
+    "damageType": "fire",
+    "attackRange": 4,
+    "requiresLos": true,
+    "baseAccuracy": 0.9,
+    "optimalRange": 3,
+    "rangeFalloffPerTile": 0.05,
+    "damageMin": 6,
+    "damageMax": 10
+  },
+  {
+    "id": "eweapon:thorn_scepter",
+    "name": "Berło Ciernistych Pnączy",
+    "weaponLabel": "Berło Ciernistych Pnączy",
+    "attackCategory": "ranged",
+    "damageType": "nature",
+    "attackRange": 4,
+    "requiresLos": true,
+    "baseAccuracy": 0.94,
+    "optimalRange": 3,
+    "rangeFalloffPerTile": 0.04,
+    "damageMin": 8,
+    "damageMax": 13
+  },
+  {
+    "id": "eweapon:colossus_hammer",
+    "name": "Rozżarzony Młot Kuźni",
+    "weaponLabel": "Rozżarzony Młot Kuźni",
+    "attackCategory": "melee",
+    "damageType": "physical",
+    "attackRange": 1,
+    "requiresLos": false,
+    "bypassCoverCheck": true,
+    "damageMin": 11,
+    "damageMax": 17
+  },
+  {
+    "id": "eweapon:wyrm_scrolls",
+    "name": "Zwoje Zakazanych Arkanów",
+    "weaponLabel": "Zwoje Zakazanych Arkanów",
+    "attackCategory": "magic",
+    "damageType": "arcane",
+    "attackRange": 5,
+    "requiresLos": true,
+    "baseAccuracy": 0.95,
+    "optimalRange": 4,
+    "rangeFalloffPerTile": 0.04,
+    "damageMin": 9,
+    "damageMax": 14
+  }
+]

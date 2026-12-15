@@ -1,0 +1,120 @@
+[
+  {
+    "id": "armor:scholar_robe",
+    "name": "Szata Badacza",
+    "description": "Lekka szata (+1 pancerz, +14 maks. Many, +2 regeneracji Many na turę).",
+    "weightClass": "robe",
+    "armorRating": 1,
+    "armorPerEnhancement": 1,
+    "maxHpBonus": 0,
+    "maxManaBonus": 14,
+    "movementPenalty": 0,
+    "evasionModifier": 0,
+    "domainId": "domain:arcana",
+    "tier": 1,
+    "minHeroLevel": 1,
+    "iconKey": "armor_scholar_robe",
+    "tags": ["robe", "arcane", "mana"],
+    "visual": { "shape": "circle", "primaryColor": 8072383, "glyph": "Rb" },
+    "hooks": {
+      "staticModifiers": [
+        {
+          "sourceId": "armor:scholar_robe",
+          "target": "manaRegenPerTurn",
+          "op": "flat",
+          "value": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "armor:forest_leather",
+    "name": "Leśna Skórzana Zbroja",
+    "description": "Lekka zbroja (+3 pancerza, +6 PŻ, +6% uniku, +1 darmowego ruchu w 1. turze).",
+    "weightClass": "light",
+    "armorRating": 3,
+    "armorPerEnhancement": 1,
+    "maxHpBonus": 6,
+    "maxManaBonus": 0,
+    "movementPenalty": 0,
+    "evasionModifier": 0.06,
+    "domainId": "domain:forestry",
+    "tier": 1,
+    "minHeroLevel": 1,
+    "iconKey": "armor_forest_leather",
+    "tags": ["light", "mobility", "ranger"],
+    "visual": { "shape": "circle", "primaryColor": 2976335, "glyph": "Lt" },
+    "hooks": {
+      "onTurnStart": [
+        {
+          "when": {
+            "kind": "compare",
+            "left": { "kind": "var", "path": "turn" },
+            "op": "eq",
+            "right": 1
+          },
+          "effects": [
+            {
+              "type": "grant_mp",
+              "target": "actor",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "armor:briar_mail",
+    "name": "Kolczuga z Cierni",
+    "description": "Średnia zbroja (+5 pancerza, +12 PŻ, +4 Many); odbija 4 obrażeń natury i zatruwa napastnika wręcz.",
+    "weightClass": "medium",
+    "armorRating": 5,
+    "armorPerEnhancement": 2,
+    "maxHpBonus": 12,
+    "maxManaBonus": 4,
+    "movementPenalty": 0,
+    "evasionModifier": 0,
+    "domainId": "domain:biology",
+    "tier": 2,
+    "minHeroLevel": 2,
+    "iconKey": "armor_briar_mail",
+    "tags": ["medium", "nature", "poison"],
+    "visual": { "shape": "square", "primaryColor": 4170573, "glyph": "Md" },
+    "hooks": {
+      "customHandlerId": "armor:briar_mail"
+    }
+  },
+  {
+    "id": "armor:forged_plate",
+    "name": "Kuta Zbroja Płytowa",
+    "description": "Ciężka zbroja (+9 pancerza, +22 PŻ, -1 ruchu na 1 AP, -8% uniku); zmniejsza obrażenia fizyczne o 10%.",
+    "weightClass": "heavy",
+    "armorRating": 9,
+    "armorPerEnhancement": 2,
+    "maxHpBonus": 22,
+    "maxManaBonus": 0,
+    "movementPenalty": -1,
+    "evasionModifier": -0.08,
+    "domainId": "domain:metallurgy",
+    "tier": 3,
+    "minHeroLevel": 3,
+    "iconKey": "armor_forged_plate",
+    "tags": ["heavy", "forged"],
+    "visual": { "shape": "square", "primaryColor": 6583435, "glyph": "Hv" },
+    "hooks": {
+      "onTakeDamage": [
+        {
+          "when": {
+            "kind": "eq_enum",
+            "field": "damageType",
+            "value": "physical"
+          },
+          "mutateDraft": [
+            { "field": "multiplier", "op": "mul", "value": 0.9 }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "book_preset:traveler_notes",
+    "name": "Zwykłe Zapiski Wędrowca (Poziom I)",
+    "level": 1,
+    "traits": []
+  },
+  {
+    "id": "book_preset:common_almanac_iii",
+    "name": "Zwykły Almanach Snów (Poziom III)",
+    "level": 3,
+    "traits": []
+  },
+  {
+    "id": "book_preset:biology_herbal_iv",
+    "name": "Zielnik Korzeni i Mchu (Poziom IV)",
+    "level": 4,
+    "traits": [
+      { "domainId": "domain:biology", "level": 4 }
+    ],
+    "titleOverride": "Kodeks Zielarza IV"
+  },
+  {
+    "id": "book_preset:forge_war_v",
+    "name": "Podręcznik Hartowanego Oręża (Poziom V)",
+    "level": 5,
+    "traits": [
+      { "domainId": "domain:metallurgy", "level": 4 },
+      { "domainId": "domain:warfare", "level": 3 }
+    ]
+  },
+  {
+    "id": "book_preset:arcane_alchemy_viii",
+    "name": "Traktat Astralnej Transmutacji (Poziom VIII)",
+    "level": 8,
+    "traits": [
+      { "domainId": "domain:arcana", "level": 7 },
+      { "domainId": "domain:alchemy", "level": 5 }
+    ]
+  },
+  {
+    "id": "book_preset:forestry_biology_xii",
+    "name": "Kronika Prastarej Puszczy (Poziom XII)",
+    "level": 12,
+    "traits": [
+      { "domainId": "domain:forestry", "level": 10 },
+      { "domainId": "domain:biology", "level": 7 }
+    ]
+  },
+  {
+    "id": "book_preset:grand_synthesis_xx",
+    "name": "Arcydzieło Siedmiu Snów (Poziom XX)",
+    "level": 20,
+    "traits": [
+      { "domainId": "domain:arcana", "level": 20 },
+      { "domainId": "domain:warfare", "level": 16 },
+      { "domainId": "domain:alchemy", "level": 12 }
+    ],
+    "titleOverride": "Wieczna Księga Śniących XX",
+    "baseValueOverride": 4500
+  }
+]

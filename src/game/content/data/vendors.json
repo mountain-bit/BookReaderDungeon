@@ -1,0 +1,38 @@
+[
+  {
+    "id": "vendor:blacksmith",
+    "name": "Kowal Kuźni Snów",
+    "title": "Mistrz Kowalstwa i Płatnerstwa",
+    "description": "Przekuwa rudę żelaza i drewno w wyższe poziomy broni, pancerzy oraz tarcz.",
+    "portraitKey": "vendor_blacksmith",
+    "greeting": "Dobra stal i twarda tarcza utrzymają cię przy życiu do samego końca snu.",
+    "primaryDomainId": "domain:metallurgy",
+    "visual": { "shape": "square", "primaryColor": 9279918, "glyph": "Kow" },
+    "tags": ["vendor", "metallurgy", "forge"],
+    "customHandlerId": "vendor:blacksmith"
+  },
+  {
+    "id": "vendor:mage",
+    "name": "Mag Arkany",
+    "title": "Mistrz Run i Tajemnych Ksiąg",
+    "description": "Zaklina broń domeną snu, uczy nowych zaklęć i odblokowuje talenty (featy).",
+    "portraitKey": "vendor_mage",
+    "greeting": "Każde słowo ze snu skrywa iskrę arkanów — pozwól, że zapiszę ją na twym ostrzu.",
+    "primaryDomainId": "domain:arcana",
+    "visual": { "shape": "hex", "primaryColor": 8072383, "glyph": "Mag" },
+    "tags": ["vendor", "arcana", "magic"],
+    "customHandlerId": "vendor:mage"
+  },
+  {
+    "id": "vendor:shopkeeper",
+    "name": "Wędrowny Sklepikarz",
+    "title": "Kolekcjoner Osobliwości i Eliksirów",
+    "description": "Sprzedaje rzadkie składniki, przywraca siły bohatera oraz skupuje surowce za Esencję Snu.",
+    "portraitKey": "vendor_shopkeeper",
+    "greeting": "Zawsze znajdę miejsce na rzadkie zioło albo zapomnianą stronicę — dobijmy targu!",
+    "primaryDomainId": "domain:alchemy",
+    "visual": { "shape": "diamond", "primaryColor": 13934615, "glyph": "Skl" },
+    "tags": ["vendor", "alchemy", "trade"],
+    "customHandlerId": "vendor:shopkeeper"
+  }
+]

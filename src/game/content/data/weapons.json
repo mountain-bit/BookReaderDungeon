@@ -1,0 +1,377 @@
+[
+  {
+    "id": "weapon:iron_sword",
+    "name": "Żelazny Miecz",
+    "description": "Zrównoważony miecz 1H (1 AP). +20% obrażeń przeciw wrogom z pełnym PŻ.",
+    "attackCategory": "melee",
+    "damageType": "physical",
+    "handedness": "one_handed",
+    "apCost": 1,
+    "manaCost": 0,
+    "baseDamageMin": 6,
+    "baseDamageMax": 9,
+    "scaling": { "strength": 0.85 },
+    "minRange": 1,
+    "maxRange": 1,
+    "requiresLineOfSight": false,
+    "bypassCoverCheck": true,
+    "rangeFalloffPerTile": 0,
+    "enhancementScaling": 2,
+    "domainId": "domain:warfare",
+    "tier": 1,
+    "minHeroLevel": 1,
+    "iconKey": "weapon_iron_sword",
+    "tags": ["melee", "sword", "martial", "forged"],
+    "visual": { "shape": "diamond", "primaryColor": 9741240, "glyph": "Sw" },
+    "hooks": {
+      "onCalculateDamage": [
+        {
+          "when": {
+            "kind": "compare",
+            "left": { "kind": "var", "path": "target.currentHp" },
+            "op": "gte",
+            "right": { "kind": "var", "path": "target.maxHp" }
+          },
+          "mutateDraft": [
+            { "field": "multiplier", "op": "mul", "value": 1.2 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "weapon:greataxe",
+    "name": "Dwuręczny Topór",
+    "description": "Ciężka broń 2H (2 AP). Przebija 25% pancerza i nakłada Krwawienie na 2 tury.",
+    "attackCategory": "melee",
+    "damageType": "physical",
+    "handedness": "two_handed",
+    "apCost": 2,
+    "manaCost": 0,
+    "baseDamageMin": 15,
+    "baseDamageMax": 22,
+    "scaling": { "strength": 1.4 },
+    "minRange": 1,
+    "maxRange": 1,
+    "requiresLineOfSight": false,
+    "bypassCoverCheck": true,
+    "rangeFalloffPerTile": 0,
+    "armorPenetrationRatio": 0.25,
+    "enhancementScaling": 4,
+    "domainId": "domain:forestry",
+    "tier": 2,
+    "minHeroLevel": 2,
+    "iconKey": "weapon_greataxe",
+    "tags": ["melee", "axe", "heavy", "martial"],
+    "visual": { "shape": "square", "primaryColor": 12131356, "glyph": "Ax" },
+    "hooks": {
+      "onAfterHit": [
+        {
+          "effects": [
+            {
+              "type": "apply_status",
+              "target": "target",
+              "statusId": "status:bleeding",
+              "durationTurns": 2,
+              "stacks": 1,
+              "sourceTarget": "attacker"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "weapon:shadow_dagger",
+    "name": "Sztylet Cienia",
+    "description": "Szybki sztylet 1H (1 AP), +12% krytyka, nakłada Zatrucie; daje +3% uniku w dowolnym slocie.",
+    "attackCategory": "melee",
+    "damageType": "piercing",
+    "handedness": "one_handed",
+    "apCost": 1,
+    "manaCost": 0,
+    "baseDamageMin": 4,
+    "baseDamageMax": 7,
+    "scaling": { "agility": 1.05 },
+    "minRange": 1,
+    "maxRange": 1,
+    "requiresLineOfSight": false,
+    "bypassCoverCheck": true,
+    "rangeFalloffPerTile": 0,
+    "critChanceBonus": 0.12,
+    "critMultiplierBonus": 0.25,
+    "enhancementScaling": 2,
+    "passiveScope": "equipped_any_slot",
+    "domainId": "domain:biology",
+    "tier": 1,
+    "minHeroLevel": 1,
+    "iconKey": "weapon_shadow_dagger",
+    "tags": ["melee", "dagger", "poison", "crit"],
+    "visual": { "shape": "diamond", "primaryColor": 3359061, "glyph": "Dg" },
+    "hooks": {
+      "staticModifiers": [
+        {
+          "sourceId": "weapon:shadow_dagger",
+          "target": "evasionChance",
+          "op": "flat",
+          "value": 0.03
+        }
+      ],
+      "onAfterHit": [
+        {
+          "effects": [
+            {
+              "type": "apply_status",
+              "target": "target",
+              "statusId": "status:poisoned",
+              "durationTurns": 2,
+              "stacks": 1,
+              "sourceTarget": "attacker"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "weapon:warhammer",
+    "name": "Młot Kowalski",
+    "description": "Młot 2H (2 AP): przebija 40% pancerza, odrzuca wroga o 1 pole i nakłada Rozbity Pancerz.",
+    "attackCategory": "melee",
+    "damageType": "physical",
+    "handedness": "two_handed",
+    "apCost": 2,
+    "manaCost": 0,
+    "baseDamageMin": 14,
+    "baseDamageMax": 20,
+    "scaling": { "strength": 1.3 },
+    "minRange": 1,
+    "maxRange": 1,
+    "requiresLineOfSight": false,
+    "bypassCoverCheck": true,
+    "rangeFalloffPerTile": 0,
+    "armorPenetrationRatio": 0.4,
+    "enhancementScaling": 4,
+    "domainId": "domain:metallurgy",
+    "tier": 2,
+    "minHeroLevel": 2,
+    "iconKey": "weapon_warhammer",
+    "tags": ["melee", "hammer", "heavy", "forged"],
+    "visual": { "shape": "square", "primaryColor": 6583435, "glyph": "Hm" },
+    "hooks": {
+      "onAfterHit": [
+        {
+          "effects": [
+            {
+              "type": "push_entity",
+              "target": "target",
+              "fromTarget": "attacker",
+              "distance": 1,
+              "collisionDamage": 6
+            },
+            {
+              "type": "apply_status",
+              "target": "target",
+              "statusId": "status:sundered",
+              "durationTurns": 2,
+              "sourceTarget": "attacker"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "weapon:yew_longbow",
+    "name": "Cisowy Łuk Długi",
+    "description": "Łuk dystansowy 2H (1 AP), zasięg 2–5 (optymalny 3.5). +15% obrażeń z dystansu >= 4.",
+    "attackCategory": "ranged",
+    "damageType": "piercing",
+    "handedness": "two_handed",
+    "apCost": 1,
+    "manaCost": 0,
+    "baseDamageMin": 6,
+    "baseDamageMax": 10,
+    "scaling": { "agility": 1.0 },
+    "minRange": 2,
+    "maxRange": 5,
+    "requiresLineOfSight": true,
+    "baseAccuracy": 1.0,
+    "optimalRange": 3.5,
+    "rangeFalloffPerTile": 0.06,
+    "enhancementScaling": 2,
+    "domainId": "domain:forestry",
+    "tier": 1,
+    "minHeroLevel": 1,
+    "iconKey": "weapon_yew_longbow",
+    "tags": ["ranged", "bow", "ranger"],
+    "visual": { "shape": "diamond", "primaryColor": 2976335, "glyph": "Bw" },
+    "hooks": {
+      "onCalculateDamage": [
+        {
+          "when": {
+            "kind": "compare",
+            "left": { "kind": "var", "path": "distance" },
+            "op": "gte",
+            "right": 4
+          },
+          "mutateDraft": [
+            { "field": "multiplier", "op": "mul", "value": 1.15 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "weapon:heavy_crossbow",
+    "name": "Ciężka Kusza",
+    "description": "Kusza 2H (2 AP), zasięg 2–6 (optymalny 4.5). Przebija 35% pancerza i nakłada 2× Krwawienie.",
+    "attackCategory": "ranged",
+    "damageType": "piercing",
+    "handedness": "two_handed",
+    "apCost": 2,
+    "manaCost": 0,
+    "baseDamageMin": 14,
+    "baseDamageMax": 19,
+    "scaling": { "agility": 0.9, "strength": 0.4 },
+    "minRange": 2,
+    "maxRange": 6,
+    "requiresLineOfSight": true,
+    "baseAccuracy": 0.95,
+    "optimalRange": 4.5,
+    "rangeFalloffPerTile": 0.05,
+    "armorPenetrationRatio": 0.35,
+    "enhancementScaling": 3,
+    "domainId": "domain:warfare",
+    "tier": 2,
+    "minHeroLevel": 3,
+    "iconKey": "weapon_heavy_crossbow",
+    "tags": ["ranged", "crossbow", "heavy", "martial"],
+    "visual": { "shape": "square", "primaryColor": 9584654, "glyph": "Xb" },
+    "hooks": {
+      "onAfterHit": [
+        {
+          "effects": [
+            {
+              "type": "apply_status",
+              "target": "target",
+              "statusId": "status:bleeding",
+              "durationTurns": 2,
+              "stacks": 2,
+              "sourceTarget": "attacker"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "weapon:runic_staff",
+    "name": "Runiczny Kostur",
+    "description": "Kostur magiczny 2H (1 AP, 2 Many), zasięg 1–4 (optymalny 2.5), ignoruje osłonę jednostek; kryt podpala.",
+    "attackCategory": "magic",
+    "damageType": "arcane",
+    "handedness": "two_handed",
+    "apCost": 1,
+    "manaCost": 2,
+    "baseDamageMin": 5,
+    "baseDamageMax": 9,
+    "scaling": { "intelligence": 1.15 },
+    "minRange": 1,
+    "maxRange": 4,
+    "requiresLineOfSight": true,
+    "baseAccuracy": 1.0,
+    "optimalRange": 2.5,
+    "rangeFalloffPerTile": 0.07,
+    "ignoresUnitCover": true,
+    "enhancementScaling": 2,
+    "domainId": "domain:arcana",
+    "tier": 1,
+    "minHeroLevel": 1,
+    "iconKey": "weapon_runic_staff",
+    "tags": ["magic", "staff", "arcane"],
+    "visual": { "shape": "hex", "primaryColor": 8072383, "glyph": "St" },
+    "hooks": {
+      "staticModifiers": [
+        {
+          "sourceId": "weapon:runic_staff",
+          "target": "spellPower",
+          "op": "flat",
+          "value": 3
+        }
+      ],
+      "onAfterHit": [
+        {
+          "when": { "kind": "flag", "name": "wasCrit" },
+          "effects": [
+            {
+              "type": "apply_status",
+              "target": "target",
+              "statusId": "status:burning",
+              "durationTurns": 2,
+              "sourceTarget": "attacker"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "weapon:spellblade",
+    "name": "Zaklęte Ostrze",
+    "description": "Hybrydowy miecz 1H (1 AP), skaluje się z Siłą i Intelektem; trafienie odnawia +3 Many.",
+    "attackCategory": "melee",
+    "damageType": "arcane",
+    "handedness": "one_handed",
+    "apCost": 1,
+    "manaCost": 0,
+    "baseDamageMin": 5,
+    "baseDamageMax": 8,
+    "scaling": { "strength": 0.6, "intelligence": 0.65 },
+    "minRange": 1,
+    "maxRange": 1,
+    "requiresLineOfSight": false,
+    "bypassCoverCheck": true,
+    "rangeFalloffPerTile": 0,
+    "enhancementScaling": 2,
+    "domainId": "domain:arcana",
+    "tier": 2,
+    "minHeroLevel": 2,
+    "iconKey": "weapon_spellblade",
+    "tags": ["melee", "sword", "arcane", "forged"],
+    "visual": { "shape": "diamond", "primaryColor": 3718648, "glyph": "Sb" },
+    "hooks": {
+      "onCalculateDamage": [
+        {
+          "mutateDraft": [
+            {
+              "field": "flatBonus",
+              "op": "add",
+              "value": {
+                "kind": "call1",
+                "fn": "floor",
+                "arg": {
+                  "kind": "bin",
+                  "op": "*",
+                  "left": { "kind": "var", "path": "attacker.derived.spellPower" },
+                  "right": 0.3
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "onAfterHit": [
+        {
+          "effects": [
+            {
+              "type": "restore_mana",
+              "target": "attacker",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

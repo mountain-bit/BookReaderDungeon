@@ -1,0 +1,183 @@
+[
+  {
+    "id": "interactable:ancient_tree",
+    "name": "Stare Drzewo Snu",
+    "description": "Potężny pień stanowiący pełną osłonę; ścięcie daje drewno i odsłania pole widzenia.",
+    "textureKey": "inter_ancient_tree",
+    "depletedTextureKey": "inter_stump",
+    "depletedVisual": {
+      "shape": "tree",
+      "primaryColor": 5783091,
+      "accentColor": 2976335,
+      "glyph": "Pie"
+    },
+    "keepCoverWhenDepleted": false,
+    "apCost": 1,
+    "maxUses": 1,
+    "blocksMovement": true,
+    "coverLevel": "full",
+    "removeOnDeplete": true,
+    "interactionRange": 1,
+    "spawnWeight": 14,
+    "domainAffinities": ["domain:forestry"],
+    "domainRewards": { "domain:forestry": 12 },
+    "scoreValue": 14,
+    "bonusItems": [
+      { "itemId": "item:dream_timber", "minQty": 1, "maxQty": 2, "chance": 1 },
+      { "itemId": "item:heartwood_bough", "minQty": 1, "maxQty": 1, "chance": 0.35 }
+    ],
+    "dreamEssenceGained": 2,
+    "floatingText": { "text": "+Drewno", "color": "#4ade80" },
+    "visual": { "shape": "tree", "primaryColor": 2976335, "glyph": "Drz" },
+    "tags": ["tree", "wood", "forestry"]
+  },
+  {
+    "id": "interactable:iron_vein",
+    "name": "Żyła Żelaza",
+    "description": "Skalna żyła dająca półosłonę; kilof wydobywa rudy Metalurgii (do 2 użyć).",
+    "textureKey": "inter_iron_vein",
+    "depletedTextureKey": "inter_iron_vein_empty",
+    "depletedVisual": {
+      "shape": "ore",
+      "primaryColor": 4674921,
+      "accentColor": 9741240,
+      "glyph": "Pst"
+    },
+    "keepCoverWhenDepleted": true,
+    "apCost": 1,
+    "maxUses": 2,
+    "blocksMovement": true,
+    "coverLevel": "half",
+    "removeOnDeplete": false,
+    "interactionRange": 1,
+    "spawnWeight": 12,
+    "domainAffinities": ["domain:metallurgy"],
+    "domainRewards": { "domain:metallurgy": 10 },
+    "scoreValue": 12,
+    "bonusItems": [
+      { "itemId": "item:iron_ore", "minQty": 1, "maxQty": 2, "chance": 1 },
+      { "itemId": "item:mithril_shard", "minQty": 1, "maxQty": 1, "chance": 0.25 }
+    ],
+    "dreamEssenceGained": 2,
+    "floatingText": { "text": "+Ruda", "color": "#cbd5e1" },
+    "visual": { "shape": "ore", "primaryColor": 9279918, "glyph": "Rud" },
+    "tags": ["ore", "forge", "metallurgy"]
+  },
+  {
+    "id": "interactable:herb_patch",
+    "name": "Kępa Ziół",
+    "description": "Przechodne stanowisko botaniczne; zbiór daje zioła Biologii oraz leczy 6 PŻ.",
+    "textureKey": "inter_herb_patch",
+    "apCost": 1,
+    "maxUses": 1,
+    "blocksMovement": false,
+    "coverLevel": "none",
+    "removeOnDeplete": true,
+    "interactionRange": 1,
+    "spawnWeight": 14,
+    "domainAffinities": ["domain:biology"],
+    "domainRewards": { "domain:biology": 12 },
+    "scoreValue": 12,
+    "bonusItems": [
+      { "itemId": "item:moon_herb", "minQty": 1, "maxQty": 2, "chance": 1 },
+      { "itemId": "item:spore_cap", "minQty": 1, "maxQty": 1, "chance": 0.35 }
+    ],
+    "healHp": 6,
+    "dreamEssenceGained": 2,
+    "floatingText": { "text": "+Zioła / +6 PŻ", "color": "#4ade80" },
+    "visual": { "shape": "herb", "primaryColor": 4170573, "glyph": "Zio" },
+    "tags": ["herb", "flora", "biology"]
+  },
+  {
+    "id": "interactable:runic_shrine",
+    "name": "Runiczna Kapliczka",
+    "description": "Obelisk dający półosłonę; aktywacja daje Pył Arkanów, +12 Many i Pancerz Runiczny.",
+    "textureKey": "inter_runic_shrine",
+    "depletedVisual": {
+      "shape": "hex",
+      "primaryColor": 3353166,
+      "accentColor": 9741240,
+      "glyph": "Wyg"
+    },
+    "keepCoverWhenDepleted": true,
+    "apCost": 1,
+    "maxUses": 1,
+    "blocksMovement": true,
+    "coverLevel": "half",
+    "removeOnDeplete": false,
+    "interactionRange": 1,
+    "spawnWeight": 10,
+    "domainAffinities": ["domain:arcana"],
+    "domainRewards": { "domain:arcana": 12 },
+    "scoreValue": 14,
+    "guaranteedItems": [
+      { "itemId": "item:arcane_dust", "quantity": 1 }
+    ],
+    "dreamEssenceGained": 6,
+    "restoreMana": 12,
+    "statusesAppliedToHero": [
+      { "statusId": "status:runic_armor", "remainingTurns": 2, "stacks": 1 }
+    ],
+    "floatingText": { "text": "+12 Mana / Runy", "color": "#c084fc" },
+    "visual": { "shape": "hex", "primaryColor": 8072383, "glyph": "Run" },
+    "tags": ["shrine", "arcane", "essence"]
+  },
+  {
+    "id": "interactable:alchemy_vat",
+    "name": "Kocioł Alchemiczny",
+    "description": "Destylator stanowiący półosłonę; zapewnia Katalizator Alchemiczny, esencję, +8 PŻ i +6 Many.",
+    "textureKey": "inter_alchemy_vat",
+    "depletedVisual": {
+      "shape": "vat",
+      "primaryColor": 5722958,
+      "accentColor": 9741240,
+      "glyph": "Pst"
+    },
+    "keepCoverWhenDepleted": true,
+    "apCost": 1,
+    "maxUses": 1,
+    "blocksMovement": true,
+    "coverLevel": "half",
+    "removeOnDeplete": false,
+    "interactionRange": 1,
+    "spawnWeight": 10,
+    "domainAffinities": ["domain:alchemy"],
+    "domainRewards": { "domain:alchemy": 12 },
+    "scoreValue": 14,
+    "guaranteedItems": [
+      { "itemId": "item:alchemical_catalyst", "quantity": 1 }
+    ],
+    "dreamEssenceGained": 5,
+    "healHp": 8,
+    "restoreMana": 6,
+    "floatingText": { "text": "+Katalizator", "color": "#facc15" },
+    "visual": { "shape": "vat", "primaryColor": 13934615, "glyph": "Kot" },
+    "tags": ["vat", "vial", "alchemy"]
+  },
+  {
+    "id": "interactable:supply_crate",
+    "name": "Skrzynia Zaopatrzenia",
+    "description": "Drewniana skrzynia dająca półosłonę; otwarcie daje Herb Strażnika, 8 esencji i Przyspieszenie.",
+    "textureKey": "inter_supply_crate",
+    "apCost": 1,
+    "maxUses": 1,
+    "blocksMovement": true,
+    "coverLevel": "half",
+    "removeOnDeplete": true,
+    "interactionRange": 1,
+    "spawnWeight": 10,
+    "domainAffinities": ["domain:warfare"],
+    "domainRewards": { "domain:warfare": 12 },
+    "scoreValue": 14,
+    "guaranteedItems": [
+      { "itemId": "item:guardian_crest", "quantity": 1 }
+    ],
+    "dreamEssenceGained": 8,
+    "statusesAppliedToHero": [
+      { "statusId": "status:haste", "remainingTurns": 1, "stacks": 1 }
+    ],
+    "floatingText": { "text": "+Herb / Haste", "color": "#f87171" },
+    "visual": { "shape": "square", "primaryColor": 12653087, "glyph": "Skr" },
+    "tags": ["crate", "trophy", "warfare"]
+  }
+]
