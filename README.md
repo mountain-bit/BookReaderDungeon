@@ -1,5 +1,10 @@
 # GraBookReaders
 
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
+![Phaser](https://img.shields.io/badge/Phaser-3.88-8B5CF6)
+![Vite](https://img.shields.io/badge/Vite-6.2-646CFF?logo=vite&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-3.0-6E9F18?logo=vitest&logoColor=white)
+
 Koncept gry i grywalny prototyp łączący zarządzanie księgarnią z turową strategią roguelite w widoku z góry. Projekt powstał w TypeScript z użyciem Phaser 3, Vite i Vitest w celu przetestowania pętli rozgrywki, mechanik walki na siatce oraz architektury silnika i narzędzi balansujących.
 
 ## Założenia rozgrywki
